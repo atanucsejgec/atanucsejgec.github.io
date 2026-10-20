@@ -2559,3 +2559,13 @@ a.skill-tile { text-decoration: none; color: inherit; position: relative; }
   .repo-live-pill i, .repo-folder { animation: none; }
   .skill-bar i { transition: none; width: var(--w); }
 }
+
+/* ---- v3.1: search trigger, 8 explore cards, footer clock (background and hero untouched) ---- */
+.nav-search { font-family: inherit; padding: 6px 8px 6px 12px; font-size: 0.82rem; }
+.nav-search kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+@media (max-width: 960px) { .nav-search { display: none; } }
+@media (min-width: 1101px) { .explore-grid { grid-template-columns: repeat(4, 1fr); max-width: 1180px; } }
+.footer-live-home { display: inline; margin-left: 6px; color: rgba(255,255,255,0.75); }
+.footer-live-home .chip-dot { display: inline-block; vertical-align: middle; margin: 0 6px 2px 0; width: 7px; height: 7px; border-radius: 50%; background: #d4ff32; box-shadow: 0 0 0 0 rgba(212,255,50,.5); animation: repo-pulse 2.2s infinite; }
+.footer-live-home .local-time { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.footer-live-home kbd { font: 600 .72rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 2px 5px; border: 1px solid rgba(255,255,255,.25); border-radius: 4px; }

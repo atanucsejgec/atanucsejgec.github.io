@@ -14,7 +14,9 @@
     code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
   };
   window.ICONS = ICONS;
 
@@ -32,11 +34,14 @@
           <div class="wrap">
             <a class="brand" href="index.html" aria-label="Atanu Biswas, home">${brandMark}<span>Atanu Biswas<small>Android, cloud and algorithms</small></span></a>
             <nav class="nav" aria-label="Primary">${links}</nav>
-            <a class="btn btn-primary btn-sm header-cta" href="contact.html">Hire me ${ICONS.arrow}</a>
-            <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">${ICONS.menu}</button>
+            <div class="header-tools">
+              <button class="kbd-btn header-search" type="button" data-palette-open aria-label="Search pages, projects and actions">${ICONS.search}<span>Search</span><kbd>⌘K</kbd></button>
+              <a class="btn btn-primary btn-sm header-cta" href="contact.html">Hire me ${ICONS.arrow}</a>
+              <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">${ICONS.menu}</button>
+            </div>
           </div>
         </header>
-        <nav class="drawer" id="drawer" aria-label="Mobile">${links}<a href="mailto:${S.email}">Email me</a></nav>`;
+        <nav class="drawer" id="drawer" aria-label="Mobile">${links}<a href="mailto:${S.email}">Email me</a><button type="button" class="drawer-search" data-palette-open>${ICONS.search} Search the site</button></nav>`;
 
       const header = this.querySelector('.site-header');
       const btn = this.querySelector('.menu-btn');
@@ -95,8 +100,9 @@
               </div>
             </div>
             <div class="footer-note">
-              <span>© ${year} Atanu Biswas. Kolkata, India.</span>
-              <span>Hand-built with HTML, CSS and JavaScript. No framework, no tracker.</span>
+              <span>© ${year} Atanu Biswas. ${S.location}.</span>
+              <span class="footer-live"><i></i>${S.availability}. <time class="local-time" data-tz="${S.timezone}">--:--</time> in Kolkata.</span>
+              <span>Hand-built with HTML, CSS and JavaScript. No framework, no tracker. <button type="button" class="link-btn" data-palette-open>Press <kbd>⌘K</kbd> to search</button></span>
             </div>
           </div>
         </footer>
@@ -104,6 +110,8 @@
       const top = this.querySelector('.to-top');
       window.addEventListener('scroll', () => top.classList.toggle('is-shown', window.scrollY > window.innerHeight), { passive: true });
       top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      const tick = () => document.querySelectorAll('.local-time').forEach(clock => { try { clock.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: clock.dataset.tz || 'Asia/Kolkata' }).format(new Date()); } catch (e) { clock.textContent = ''; } });
+      tick(); setInterval(tick, 30000);
     }
   }
 
@@ -130,6 +138,7 @@
           <div class="actions">
             <a href="${p.repo}" target="_blank" rel="noopener">${ICONS.code} Code</a>
             ${live}
+            <button type="button" class="details" data-project="${p.slug}">${ICONS.info} Details</button>
           </div>
         </div>`;
     }

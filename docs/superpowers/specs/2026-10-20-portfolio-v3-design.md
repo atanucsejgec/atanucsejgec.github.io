@@ -41,3 +41,12 @@ project claims: descriptions come from each repo's README or its visible content
 ## Imagery
 No raster image generator is available in this session. Project covers are
 code-drawn SVGs (tools/gen_covers.py) themed per project. OG image is drawn with PIL.
+
+## v3.1 addendum (2026-10-20, evening)
+Borrowed from portfolios that recruiters remember: a command palette (Rauno
+Freiberg, Brittany Chiang style), a contribution heatmap and streaks on the
+repositories page, project dialogs with shareable links, a Now page in Derek
+Sivers' sense, a printable resume generated from data.js, and a local-time
+line in the footer. Constraint kept: the home page's scrolling canvas
+background and hero are untouched; the home only gained a search trigger, a
+Resume nav link, two explore cards and a footer clock.

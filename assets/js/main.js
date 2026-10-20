@@ -281,15 +281,207 @@
     if (tools) tools.innerHTML = window.TOOLS.map(t => `<span>${t}</span>`).join('');
   }
 
+
+  /* ---- GitHub contribution heatmap (repositories page) ---- */
+  async function heatmap() {
+    const host = $('#heatmap');
+    if (!host) return;
+    const user = window.SITE.handle;
+    const key = 'gh:contrib';
+    let data = null;
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (cached && Date.now() - cached.t < 60 * 60 * 1000) data = cached.d;
+    } catch (e) { /* ignore */ }
+    try {
+      if (!data) {
+        const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${user}?y=last`);
+        if (!res.ok) throw new Error(String(res.status));
+        data = await res.json();
+        try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: data })); } catch (e) { /* ignore */ }
+      }
+    } catch (e) {
+      host.innerHTML = `<p class="muted">The contribution graph could not be loaded right now. It is on <a class="link" href="https://github.com/${user}" target="_blank" rel="noopener">my GitHub profile</a>.</p>`;
+      return;
+    }
+    const days = data.contributions;
+    // streaks and totals
+    let total = 0, cur = 0, best = 0, run = 0, busiest = days[0];
+    days.forEach(d => { total += d.count; if (d.count > 0) { run++; best = Math.max(best, run); } else run = 0; if (d.count > busiest.count) busiest = d; });
+    for (let i = days.length - 1; i >= 0; i--) { if (days[i].count > 0) cur++; else if (i !== days.length - 1) break; }
+    const activeDays = days.filter(d => d.count > 0).length;
+    // pad so the first column starts on Sunday
+    const first = new Date(days[0].date + 'T00:00:00');
+    const pad = first.getDay();
+    const cells = [];
+    for (let i = 0; i < pad; i++) cells.push('<i class="pad"></i>');
+    const months = [];
+    days.forEach((d, i) => {
+      const dt = new Date(d.date + 'T00:00:00');
+      const col = Math.floor((i + pad) / 7);
+      const mKey = dt.getFullYear() * 12 + dt.getMonth();
+      if (dt.getDate() <= 7 && (!months.length || months[months.length - 1].key !== mKey)) months.push({ col, key: mKey, label: dt.toLocaleString('en-GB', { month: 'short' }) });
+      const label = `${d.count} contribution${d.count === 1 ? '' : 's'} on ${dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+      cells.push(`<i data-l="${d.level}" title="${label}" aria-label="${label}"></i>`);
+    });
+    const cols = Math.ceil((days.length + pad) / 7);
+    const fmt = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    host.innerHTML = `
+      <div class="hm-stats">
+        <div><b data-count="${total}">0</b><span>contributions in the last year</span></div>
+        <div><b data-count="${activeDays}">0</b><span>active days</span></div>
+        <div><b data-count="${best}">0</b><span>longest streak, days</span></div>
+        <div><b data-count="${cur}">0</b><span>current streak, days</span></div>
+      </div>
+      <div class="hm-scroll">
+        <div class="hm" style="--cols:${cols}">
+          <div class="hm-months">${months.map(m => `<span style="grid-column:${m.col + 1}">${m.label}</span>`).join('')}</div>
+          <div class="hm-days" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div>
+          <div class="hm-grid" role="img" aria-label="${total} contributions in the last year">${cells.join('')}</div>
+        </div>
+      </div>
+      <div class="hm-foot">
+        <span>Busiest day: ${busiest.count} on ${fmt(busiest.date)}</span>
+        <span class="hm-legend">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</span>
+      </div>`;
+    $$('#heatmap [data-count]').forEach(el => io.observe(el));
+  }
+
+  /* ---- project detail dialog (projects page, ?p=slug deep links) ---- */
+  function projectDialog() {
+    const dlg = $('#project-dialog');
+    if (!dlg) return;
+    const I = window.ICONS;
+    const openSlug = (slug, push) => {
+      const p = window.PROJECTS.find(x => x.slug === slug);
+      if (!p) return;
+      const idx = window.PROJECTS.indexOf(p);
+      const prev = window.PROJECTS[(idx - 1 + window.PROJECTS.length) % window.PROJECTS.length];
+      const next = window.PROJECTS[(idx + 1) % window.PROJECTS.length];
+      const live = p.page ? `<a class="btn btn-ghost" href="${p.page}">${I.arrow} Case page</a>` : (p.live ? `<a class="btn btn-ghost" href="${p.live}" target="_blank" rel="noopener">${I.external} ${p.liveLabel || 'Live'}</a>` : '');
+      dlg.innerHTML = `
+        <article class="pd">
+          <button type="button" class="pd-close" aria-label="Close" data-close>${I.close}</button>
+          <div class="pd-cover"><img src="assets/covers/${p.slug}.svg" alt="" width="640" height="400"></div>
+          <div class="pd-body">
+            <div class="pd-meta"><span class="chip">${p.category}</span><span class="dim">${p.year}</span></div>
+            <h2 class="display t-lg">${p.name}</h2>
+            <p class="pd-tagline">${p.tagline}</p>
+            <p class="muted">${p.summary}</p>
+            <div class="chips">${p.stack.map(s => `<span class="chip">${s}</span>`).join('')}</div>
+            <div class="pd-actions">
+              <a class="btn btn-primary" href="${p.repo}" target="_blank" rel="noopener">${I.code} View code</a>
+              ${live}
+              <button type="button" class="btn btn-ghost" data-copy>${I.external} Copy link</button>
+            </div>
+            <div class="pd-nav">
+              <button type="button" data-go="${prev.slug}">${I.up} ${prev.name}</button>
+              <button type="button" data-go="${next.slug}">${next.name} ${I.up}</button>
+            </div>
+          </div>
+        </article>`;
+      if (!dlg.open) dlg.showModal();
+      const url = new URL(location.href); url.searchParams.set('p', slug);
+      if (push) history.replaceState(null, '', url);
+    };
+    const closeDlg = () => { dlg.close(); };
+    dlg.addEventListener('close', () => { const url = new URL(location.href); url.searchParams.delete('p'); history.replaceState(null, '', url); });
+    dlg.addEventListener('click', async (e) => {
+      if (e.target === dlg) return closeDlg();
+      if (e.target.closest('[data-close]')) return closeDlg();
+      const go = e.target.closest('[data-go]'); if (go) return openSlug(go.dataset.go, true);
+      const cp = e.target.closest('[data-copy]');
+      if (cp) {
+        try { await navigator.clipboard.writeText(location.href); cp.lastChild.textContent = ' Link copied'; } catch (err) { cp.lastChild.textContent = ' ' + location.href; }
+      }
+    });
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') $('.pd-nav [data-go]:last-child', dlg).click(); if (e.key === 'ArrowLeft') $('.pd-nav [data-go]:first-child', dlg).click(); });
+    document.addEventListener('click', (e) => { const b = e.target.closest('.project-card .details'); if (b) openSlug(b.dataset.project, true); });
+    const initial = new URLSearchParams(location.search).get('p');
+    if (initial) openSlug(initial, false);
+  }
+
+  /* ---- now page ---- */
+  function renderNow() {
+    const host = $('#now-lists');
+    if (!host) return;
+    const N = window.NOW;
+    const block = (title, list, accent) => `
+      <section class="tile now-block reveal" style="--accent:${accent}">
+        <h2 class="t-md">${title}</h2>
+        <ol>${list.map(x => `<li><b>${x.t}</b><p>${x.d}</p></li>`).join('')}</ol>
+      </section>`;
+    host.innerHTML = block('Building', N.building, '#ff4f5e') + block('Learning', N.learning, '#d4ff32') + block('Looking for', N.looking, '#7cc4ff');
+    const uses = $('#uses');
+    if (uses) uses.innerHTML = N.uses.map(u => `<div class="use-row"><span class="k">${u.k}</span><div class="chips">${u.v.map(v => `<span class="chip">${v}</span>`).join('')}</div></div>`).join('');
+    $$('.now-updated').forEach(el => { el.textContent = new Date(N.updated + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); el.setAttribute('datetime', N.updated); });
+  }
+
+  /* ---- resume page ---- */
+  function renderResume() {
+    const host = $('#resume');
+    if (!host) return;
+    const S = window.SITE, T = window.TIMELINE, K = window.SKILLS, P = window.PROJECTS;
+    const short = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+    const work = T.filter(t => t.kind === 'work'), edu = T.filter(t => t.kind === 'education'), awards = T.filter(t => t.kind === 'award');
+    const picks = P.filter(p => p.featured).slice(0, 6);
+    host.innerHTML = `
+      <header class="rs-head">
+        <div>
+          <h1>${S.name}</h1>
+          <p class="rs-role">Android and AWS engineer. B.Tech Computer Science, class of 2027.</p>
+        </div>
+        <ul class="rs-contact">
+          <li><a href="mailto:${S.email}">${S.email}</a></li>
+          <li><a href="https://atanu.tech">atanu.tech</a></li>
+          <li><a href="${S.github}">${short(S.github)}</a></li>
+          <li><a href="${S.linkedin}">${short(S.linkedin)}</a></li>
+          <li>${S.location}</li>
+        </ul>
+      </header>
+      <section class="rs-sec">
+        <h2>Summary</h2>
+        <p>Two years building native Android apps in Kotlin and Jetpack Compose and the AWS systems behind them: Lambda services, RDS PostgreSQL schemas, S3 and IAM. GATE Computer Science 2026 qualified. Sixteen shipped projects on GitHub, six with installable builds. ${S.availability}.</p>
+      </section>
+      <section class="rs-sec">
+        <h2>Experience</h2>
+        ${work.map(w => `<div class="rs-item"><div class="rs-when">${w.period}</div><div><h3>${w.role} <span>${w.org}</span></h3><p>${w.body}</p><p class="rs-tags">${w.tags.join(' · ')}</p></div></div>`).join('')}
+      </section>
+      <section class="rs-sec">
+        <h2>Selected projects</h2>
+        ${picks.map(p => `<div class="rs-item"><div class="rs-when">${p.year}</div><div><h3>${p.name} <span>${p.category}</span></h3><p>${p.summary}</p><p class="rs-tags">${p.stack.join(' · ')} · <a href="${p.repo}">${short(p.repo)}</a></p></div></div>`).join('')}
+      </section>
+      <div class="rs-cols">
+        <section class="rs-sec">
+          <h2>Education</h2>
+          ${edu.map(e => `<div class="rs-item stack"><h3>${e.org}</h3><p>${e.role}</p><p class="rs-tags">${e.period}</p></div>`).join('')}
+          <h2 style="margin-top:14pt">Achievements</h2>
+          ${awards.map(a => `<div class="rs-item stack"><h3>${a.org}</h3><p>${a.role}, ${a.period}</p></div>`).join('')}
+        </section>
+        <section class="rs-sec">
+          <h2>Skills</h2>
+          ${K.map(g => `<div class="rs-skill"><b>${g.domain}</b><p>${g.items.map(i => i.name).join(', ')}</p></div>`).join('')}
+          <div class="rs-skill"><b>Tools</b><p>${window.TOOLS.join(', ')}</p></div>
+        </section>
+      </div>
+      <footer class="rs-foot">Generated from atanu.tech on ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. Live version with links: atanu.tech/resume.html</footer>`;
+    $$('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
+    if (new URLSearchParams(location.search).get('print') === '1') setTimeout(() => window.print(), 600);
+  }
+
   /* ---- boot ---- */
   document.addEventListener('DOMContentLoaded', () => {
     featured();
     renderTimeline();
     renderSkills();
+    renderNow();
+    renderResume();
     projectsPage();
+    projectDialog();
     portraitScrub();
     contactForm();
     githubLive();
+    heatmap();
     observe();
     timeline();
   });

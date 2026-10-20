@@ -24,9 +24,11 @@
   <link rel="preconnect" href="https://api.github.com">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/palette.css">
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/components.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/palette.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -91,6 +93,16 @@
             <div class="recent" id="recent"><div class="card skeleton" style="height:140px"></div><div class="card skeleton" style="height:140px"></div><div class="card skeleton" style="height:140px"></div></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section-tight" id="activity">
+      <div class="wrap">
+        <div class="section-head split reveal">
+          <h2 class="display t-xl">A year of commits.</h2>
+          <p class="lede">Every square is a day. The same graph GitHub shows on my profile, pulled live, with the streaks worked out.</p>
+        </div>
+        <div class="heatmap reveal" id="heatmap"><div class="skeleton" style="height:180px"></div></div>
       </div>
     </section>
 

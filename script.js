@@ -616,3 +616,13 @@ function initLiveGitHub() {
 }
 
 initLiveGitHub();
+
+/* ---- v3.1: Kolkata clock in the footer ---- */
+(function initLocalTime() {
+  const clocks = document.querySelectorAll('.local-time');
+  if (!clocks.length) return;
+  const tick = () => clocks.forEach((c) => {
+    try { c.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: c.dataset.tz || 'Asia/Kolkata' }).format(new Date()); } catch (e) { c.textContent = ''; }
+  });
+  tick(); setInterval(tick, 30000);
+})();

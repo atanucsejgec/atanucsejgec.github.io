@@ -15,8 +15,13 @@ window.SITE = {
     { href: 'experience.html', label: 'Experience', key: 'experience' },
     { href: 'projects.html', label: 'Projects', key: 'projects' },
     { href: 'repositories.html', label: 'Repositories', key: 'repositories' },
+    { href: 'now.html', label: 'Now', key: 'now' },
+    { href: 'resume.html', label: 'Resume', key: 'resume' },
     { href: 'contact.html', label: 'Contact', key: 'contact' }
-  ]
+  ],
+  location: 'Kolkata, India',
+  timezone: 'Asia/Kolkata',
+  availability: 'Open to internships now, full-time from 2027'
 };
 
 /* Categories mirror GitHub_Repository_Organizer so both tools agree. */
@@ -311,3 +316,29 @@ window.SKILLS = [
 ];
 
 window.TOOLS = ['Android Studio', 'Git and GitHub', 'Linux', 'Docker', 'Kubernetes', 'Firebase', 'Supabase', 'Material 3', 'WorkManager', 'yt-dlp', 'NanoHTTPD', 'GramJS', 'OpenCV', 'Vite', 'Figma'];
+
+/* The Now page (nownownow.com idea): what is true this month. Update the date when you edit it. */
+window.NOW = {
+  updated: '2026-10-20',
+  building: [
+    { t: 'Android and AWS at Crontel Technologies', d: 'Compose screens, Lambda services and the RDS PostgreSQL schema behind them. Two years in.' },
+    { t: 'NetPulse band tuning', d: 'Making the 4G/5G band selection reliable across Jio, Airtel and Vi handsets.' },
+    { t: 'VoiceStock sync', d: 'Conflict handling between the on-device Room cache and the Supabase table.' }
+  ],
+  learning: [
+    { t: 'Final-year computer science', d: 'Operating systems, compilers and distributed systems coursework at JGEC.' },
+    { t: 'Graph algorithms in C++', d: 'One problem most mornings. The GATE habit I decided to keep.' },
+    { t: 'PostgreSQL query planning', d: 'Reading EXPLAIN output until index choices stop being a surprise.' }
+  ],
+  looking: [
+    { t: 'An Android or backend internship', d: 'Available now, remote or in Kolkata, with a team that reviews code properly.' },
+    { t: 'Full-time from 2027', d: 'Graduation is mid 2027. Happy to relocate for the right team.' }
+  ],
+  uses: [
+    { k: 'Editor and IDE', v: ['Android Studio', 'VS Code', 'JetBrains Mono'] },
+    { k: 'Android', v: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room', 'Hilt', 'Retrofit', 'WorkManager'] },
+    { k: 'Cloud and data', v: ['AWS Lambda', 'RDS PostgreSQL', 'S3', 'IAM', 'Supabase', 'Firebase'] },
+    { k: 'Desktop', v: ['Linux', 'Git and GitHub', 'Docker', 'Python 3'] },
+    { k: 'Design', v: ['Figma', 'Hand-drawn SVG'] }
+  ]
+};

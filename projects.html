@@ -23,9 +23,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/palette.css">
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/components.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/palette.js" defer></script>
 </head>
 <body class="projects-page">
   <site-header current="projects"></site-header>
@@ -36,7 +38,7 @@
       <div class="wrap">
         <p class="crumbs"><a href="index.html">Home</a><span>/</span><span>Projects</span></p>
         <h1 class="display">Things I have<br>actually shipped.</h1>
-        <p class="lede">Sixteen projects pulled from my GitHub, each with its source and, where one exists, a build or a live page. Filter by platform. The rest of the 57 repositories are on the <a class="link" href="repositories.html">repositories page</a>.</p>
+        <p class="lede">Sixteen projects pulled from my GitHub, each with its source and, where one exists, a build or a live page. Filter by platform, or open Details on any card for the full story and a link you can share. The rest of the 57 repositories are on the <a class="link" href="repositories.html">repositories page</a>.</p>
       </div>
     </section>
 
@@ -44,6 +46,7 @@
       <div class="wrap">
         <div class="filters" id="filters" role="group" aria-label="Filter projects by platform" style="margin-bottom:28px"></div>
         <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+        <dialog id="project-dialog" aria-label="Project details"></dialog>
         <div style="margin-top:40px; display:flex; gap:12px; flex-wrap:wrap; align-items:center">
           <a class="btn btn-ghost" href="https://github.com/atanucsejgec?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub</a>
           <a class="link" href="repositories.html">Or browse them as folders</a>

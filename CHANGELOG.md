@@ -2,6 +2,20 @@
 
 All notable changes to the atanu.tech portfolio. Times are IST (UTC+5:30).
 
+## [3.1.0] — 2026-10-20 18:50 IST
+
+Ideas borrowed from the best developer portfolios, added without touching the home page's scrolling background or hero.
+
+### Added
+- Command palette on every page (`assets/js/palette.js`, `assets/css/palette.css`): Ctrl/⌘ K or `/` opens it; search pages, all sixteen projects and quick actions (copy email, write an email, print resume, GitHub, LinkedIn, Telegram, the organizer). `g` then a letter jumps to a page. Trigger buttons in both headers, the mobile drawer and the footers; the key label reads Ctrl K on non-Mac machines.
+- `repositories.html`: a GitHub contribution heatmap for the last year (public contributions API, cached an hour) with total, active days, longest and current streak, busiest day and a legend.
+- `projects.html`: a Details button on every card opens a project dialog with cover, summary, stack, code and live links, previous/next, and a shareable `?p=slug` link that reopens it.
+- `now.html`: a Now page (Building, Learning, Looking for) with a last-updated date, plus a "What I use" section. Content lives in `NOW` in `assets/js/data.js`.
+- `resume.html`: a one-page resume rendered from the data file with a print stylesheet tuned for A4; the button prints or saves as PDF. `resume.html?print=1` opens the print dialog directly.
+- Footers: a live Kolkata clock and availability line. The contact page's location card shows the local time too.
+- Home page: Resume link in the nav and drawer, a search trigger beside Contact, two more "Go deeper" cards (Now, Resume) in a four-column grid, and the clock in the footer. Canvas background, hero and credentials card untouched.
+- `sitemap.xml` lists the two new pages; nav in `SITE.nav` has nine entries.
+
 ## [3.0.0] — 2026-10-20 13:30 IST
 
 Multi-page rebuild. One page became seven, with shared web components and a single stylesheet.

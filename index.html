@@ -83,6 +83,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/frames/ezgif-frame-001.jpg">
   <link rel="stylesheet" href="style.css?v=20260915b">
+  <link rel="stylesheet" href="assets/css/palette.css">
 </head>
 
 <body>
@@ -128,9 +129,13 @@
           <a href="#experience" class="nav-link">Journey</a>
           <a href="#projects" class="nav-link">Projects</a>
           <a href="repositories.html" class="nav-link">Repositories</a>
+          <a href="resume.html" class="nav-link">Resume</a>
         </nav>
 
         <div class="nav-actions">
+          <button class="kbd-btn nav-search" type="button" data-palette-open aria-label="Search pages, projects and actions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span>Search</span><kbd>⌘K</kbd>
+          </button>
           <a href="#contact" class="nav-btn-contact">
             <span>Contact</span>
             <div class="arrow-circle">
@@ -154,6 +159,8 @@
         <a href="#experience" class="drawer-link">Journey</a>
         <a href="#projects" class="drawer-link">Projects</a>
         <a href="repositories.html" class="drawer-link">Repositories</a>
+        <a href="now.html" class="drawer-link">Now</a>
+        <a href="resume.html" class="drawer-link">Resume</a>
         <a href="#contact" class="drawer-link drawer-link-accent">Contact</a>
       </div>
     </header>
@@ -890,6 +897,18 @@
             <span class="explore-text">Email, Telegram, LinkedIn and a form. Replies within a day.</span>
             <span class="explore-go"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
           </a>
+          <a href="now.html" class="glass-card explore-card kinetic-line tilt" style="--accent:#f5b544">
+            <span class="explore-num">07</span>
+            <span class="explore-title">Now</span>
+            <span class="explore-text">What has my attention this month: building, learning, looking for. Plus the tools I use.</span>
+            <span class="explore-go"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a href="resume.html" class="glass-card explore-card kinetic-line tilt" style="--accent:#ffffff">
+            <span class="explore-num">08</span>
+            <span class="explore-title">Resume</span>
+            <span class="explore-text">One page, generated from this site's data, tuned for A4. Print it or save as PDF.</span>
+            <span class="explore-go"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
         </div>
       </div>
     </section>
@@ -955,7 +974,7 @@
     <!-- Footer -->
     <footer class="footer">
       <div class="footer-container">
-        <p>© 2026 Atanu Biswas. Built by hand — no frameworks, just HTML, CSS and JavaScript.</p>
+        <p>© 2026 Atanu Biswas. Built by hand — no frameworks, just HTML, CSS and JavaScript. <span class="footer-live-home"><span class="chip-dot"></span>Kolkata, <time class="local-time" data-tz="Asia/Kolkata">--:--</time>. Press <kbd>⌘K</kbd> to search.</span></p>
         <div class="footer-links">
           <a href="https://github.com/atanucsejgec" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/atanucsejgec" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -974,6 +993,8 @@
   </button>
 
   <script src="script.js?v=20260915b"></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/palette.js" defer></script>
 </body>
 
 </html>
