@@ -20,8 +20,11 @@ Multi-page rebuild. One page became seven, with shared web components and a sing
 - Palette re-weighted: coral is the primary accent, lime is reserved for live or status signals, and a chalk light band alternates with the midnight base.
 - SEO: per-page titles, descriptions, canonicals and Open Graph; sitemap lists all seven pages.
 
+### Kept
+- The home page (`index.html`, `style.css`, `script.js`) is the original v2.1 design, unchanged apart from links into the new pages: a Repositories item in the nav and drawer, "next page" buttons at the end of the About, Skills, Journey and Projects sections, and a "Keep going" strip above the footer.
+
 ### Removed
-- `style.css`, `script.js` (replaced by `assets/css/main.css`, `assets/js/*.js`) and the dev grid overlay.
+- The dev grid overlay. The new pages use `assets/css/main.css` and `assets/js/*.js`; the home keeps its own files.
 
 ## [2.1.0] — 2026-09-15 21:45 IST
 

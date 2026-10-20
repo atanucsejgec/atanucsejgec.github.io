@@ -6,7 +6,7 @@ Portfolio of Atanu Biswas. Static HTML, CSS and JavaScript, served by GitHub Pag
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: hero, three pillars, featured work, journey teaser, organizer teaser |
+| `index.html` | Home: the original single-page design (own `style.css` and `script.js`), with buttons into the pages below |
 | `about.html` | Bio, how I work, education |
 | `skills.html` | Skill matrix, architecture diagram, tools |
 | `experience.html` | Full timeline |
