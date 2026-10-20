@@ -550,3 +550,69 @@ currentProgress = targetProgress;
 handleChromeVisibility();
 updateTimelineFill();
 requestAnimationFrame(tick);
+
+// -------------------------------------------------------------
+// LIVE GITHUB NUMBERS (repo count + organizer-style folders)
+// -------------------------------------------------------------
+function initLiveGitHub() {
+  const USER = 'atanucsejgec';
+  const repoCounters = document.querySelectorAll('[data-gh="repos"]');
+  const folders = document.getElementById('repo-folders');
+  if (!repoCounters.length && !folders) return;
+
+  // Same buckets as GitHub Repository Organizer, so both tools agree.
+  const BUCKETS = [
+    { name: 'Android & Kotlin', color: '#A97BFF', langs: ['Kotlin', 'Java'] },
+    { name: 'Web', color: '#f7df1e', langs: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Vue', 'Svelte', 'PHP'] },
+    { name: 'Python', color: '#3776AB', langs: ['Python'] },
+    { name: 'C / C++', color: '#f34b7d', langs: ['C', 'C++'] },
+    { name: 'Shell', color: '#89e051', langs: ['Shell', 'PowerShell', 'Batchfile'] },
+  ];
+
+  const cached = (() => { try { return JSON.parse(sessionStorage.getItem('gh:home') || 'null'); } catch (e) { return null; } })();
+  const fresh = cached && Date.now() - cached.t < 15 * 60 * 1000;
+
+  const apply = (data) => {
+    repoCounters.forEach((el) => {
+      el.dataset.target = data.total;
+      // If the count-up already ran, update the number in place.
+      if (el.textContent !== '0' && el.textContent !== '') el.textContent = data.total + (el.dataset.suffix || '');
+    });
+    if (folders && data.folders.length) {
+      folders.innerHTML = data.folders.slice(0, 4).map((f) => `
+        <a href="repositories.html" class="repo-folder" style="--c:${f.color}">
+          <span class="repo-folder-icon"></span>
+          <span class="repo-folder-name">${f.name}</span>
+          <span class="repo-folder-count">${f.count}</span>
+        </a>`).join('');
+    }
+  };
+
+  if (fresh) { apply(cached.d); return; }
+
+  Promise.all([
+    fetch(`https://api.github.com/users/${USER}`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))),
+    fetch(`https://api.github.com/users/${USER}/repos?per_page=100`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))),
+  ]).then(([user, repos]) => {
+    const counts = {};
+    repos.forEach((repo) => {
+      let bucket = repo.language ? 'Other' : 'README only';
+      if (repo.language) {
+        const hit = BUCKETS.find((b) => b.langs.includes(repo.language));
+        if (hit) bucket = hit.name;
+      }
+      counts[bucket] = (counts[bucket] || 0) + 1;
+    });
+    const colorOf = (name) => (BUCKETS.find((b) => b.name === name) || {}).color || '#8b949e';
+    const data = {
+      total: user.public_repos,
+      folders: Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([name, count]) => ({ name, count, color: colorOf(name) })),
+    };
+    try { sessionStorage.setItem('gh:home', JSON.stringify({ t: Date.now(), d: data })); } catch (e) { /* ignore */ }
+    apply(data);
+  }).catch(() => { /* static fallback numbers stay in the markup */ });
+}
+
+initLiveGitHub();

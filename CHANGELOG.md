@@ -20,8 +20,13 @@ Multi-page rebuild. One page became seven, with shared web components and a sing
 - Palette re-weighted: coral is the primary accent, lime is reserved for live or status signals, and a chalk light band alternates with the midnight base.
 - SEO: per-page titles, descriptions, canonicals and Open Graph; sitemap lists all seven pages.
 
-### Kept
-- The home page (`index.html`, `style.css`, `script.js`) is the original v2.1 design, unchanged apart from links into the new pages: a Repositories item in the nav and drawer, "next page" buttons at the end of the About, Skills, Journey and Projects sections, and a "Keep going" strip above the footer.
+### Home page (background and hero kept, components upgraded)
+- Canvas background, hero, credentials card, navbar and dot nav are unchanged. Nav and drawer gain a Repositories link.
+- About: three pillar cards (Native Android, Cloud and data, Algorithms and ML) that link to the Skills and Experience pages. "More about me" button beside the existing one.
+- Skills: tiles are now links to the Skills page, each with a confidence bar and level that animate on reveal.
+- Projects: nine cards generated from `assets/js/data.js` with the SVG cover art (adds VoiceStock, Repository Organizer, Telegram Drive, Local Share). A live spotlight card shows the repository count and organizer-style language folders read from the GitHub API, linking to the Repositories page.
+- New "Go deeper" section: six page cards with tilt and accent rails. Replaces the plain link strip. Added to the dot nav.
+- Contact: "Full contact page" chip.
 
 ### Removed
 - The dev grid overlay. The new pages use `assets/css/main.css` and `assets/js/*.js`; the home keeps its own files.
