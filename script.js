@@ -267,7 +267,7 @@ function initSectionSpy() {
 
   const setActive = (id) => {
     dotLinks.forEach((l) => l.classList.toggle('active', l.dataset.section === id));
-    navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
+    navLinks.forEach((l) => l.classList.toggle('active', l.dataset.section === id || l.getAttribute('href') === `#${id}`));
   };
 
   if (!('IntersectionObserver' in window)) return;
