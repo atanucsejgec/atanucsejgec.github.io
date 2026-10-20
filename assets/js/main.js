@@ -1,5 +1,5 @@
-/* Page behaviour: reveals, counters, spotlight, magnetic buttons,
-   portrait scrub, timeline fill, filters, GitHub live data, contact form. */
+/* Page behaviour: reveals, counters, spotlight, magnetic buttons, timeline fill,
+   filters, GitHub live data, heatmap and project dialog (shared modules), now, resume, contact form. */
 (function () {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
@@ -15,7 +15,7 @@
       }
     });
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
-  function observe() { $$('.reveal, .reveal-stagger, [data-count], .skill-groups, .lang-bars').forEach(el => io.observe(el)); }
+  function observe() { $$('.reveal, .reveal-stagger, [data-count], .skill-groups, .lang-bars').forEach(el => { if (!el.classList.contains('is-inview')) io.observe(el); }); }
 
   function countUp(el) {
     const target = parseFloat(el.dataset.count);
@@ -57,60 +57,11 @@
     }, { passive: true });
   }
 
-  /* ---- hero portrait: scroll-scrubbed torn-paper frames ---- */
-  function portraitScrub() {
-    const canvas = $('#portrait-canvas');
-    if (!canvas) return;
-    const FRAME_COUNT = 50;
-    const ctx = canvas.getContext('2d');
-    const frames = [];
-    let current = 0, target = 0, last = -1, raf = 0;
-    const url = i => `assets/frames/ezgif-frame-${String(i + 1).padStart(3, '0')}.jpg`;
-
-    function size() {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const r = canvas.getBoundingClientRect();
-      canvas.width = Math.round(r.width * dpr);
-      canvas.height = Math.round(r.height * dpr);
-      last = -1; draw();
-    }
-    function draw() {
-      const idx = Math.round(current);
-      const img = frames[idx];
-      if (!img || !img.complete || !img.naturalWidth) return;
-      if (idx === last) return;
-      last = idx;
-      const cw = canvas.width, ch = canvas.height;
-      const ratio = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-      const w = img.naturalWidth * ratio, h = img.naturalHeight * ratio;
-      ctx.clearRect(0, 0, cw, ch);
-      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
-    }
-    function tick() {
-      current += (target - current) * 0.12;
-      if (Math.abs(target - current) < 0.01) current = target;
-      draw();
-      if (current !== target) raf = requestAnimationFrame(tick); else raf = 0;
-    }
-    function onScroll() {
-      const hero = canvas.closest('.hero');
-      const span = Math.max(1, hero.offsetHeight - window.innerHeight * 0.35);
-      const p = Math.min(1, Math.max(0, window.scrollY / span));
-      target = p * (FRAME_COUNT - 1);
-      if (reduce) { current = target; draw(); return; }
-      if (!raf) raf = requestAnimationFrame(tick);
-    }
-    // first frame immediately, then the rest in order
-    const first = new Image(); first.src = url(0); frames[0] = first;
-    first.onload = () => { size(); for (let i = 1; i < FRAME_COUNT; i++) { const im = new Image(); im.src = url(i); frames[i] = im; } };
-    window.addEventListener('resize', size);
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
   /* ---- timeline progress fill ---- */
   function timeline() {
     const tl = $('.timeline');
-    if (!tl) return;
+    if (!tl || tl.dataset.bound) return;
+    tl.dataset.bound = '1';
     const items = $$('.tl-item', tl);
     const update = () => {
       const r = tl.getBoundingClientRect();
@@ -148,7 +99,7 @@
       render(b.dataset.cat);
     });
     const initial = new URLSearchParams(location.search).get('cat');
-    const btn = initial && $(`button[data-cat="${initial}"]`, filters);
+    const btn = initial && $$('button', filters).find(b => b.dataset.cat === initial);
     if (btn) btn.click(); else render('All');
   }
 
@@ -214,6 +165,7 @@
     const status = $('#form-status');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!form.reportValidity()) return;
       const data = new FormData(form);
       const id = window.SITE.formspreeId;
       const btn = $('button[type="submit"]', form);
@@ -235,13 +187,6 @@
       }
       btn.disabled = false; btn.textContent = 'Send message';
     });
-  }
-
-  /* ---- home: featured grid ---- */
-  function featured() {
-    const host = $('#featured');
-    if (!host) return;
-    host.innerHTML = window.PROJECTS.filter(p => p.featured).slice(0, 6).map(p => `<project-card slug="${p.slug}"></project-card>`).join('');
   }
 
   /* ---- experience page / home teaser ---- */
@@ -282,123 +227,12 @@
   }
 
 
-  /* ---- GitHub contribution heatmap (repositories page) ---- */
+  /* ---- GitHub contribution heatmap (shared module in heatmap.js) ---- */
   async function heatmap() {
     const host = $('#heatmap');
-    if (!host) return;
-    const user = window.SITE.handle;
-    const key = 'gh:contrib';
-    let data = null;
-    try {
-      const cached = JSON.parse(sessionStorage.getItem(key) || 'null');
-      if (cached && Date.now() - cached.t < 60 * 60 * 1000) data = cached.d;
-    } catch (e) { /* ignore */ }
-    try {
-      if (!data) {
-        const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${user}?y=last`);
-        if (!res.ok) throw new Error(String(res.status));
-        data = await res.json();
-        try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: data })); } catch (e) { /* ignore */ }
-      }
-    } catch (e) {
-      host.innerHTML = `<p class="muted">The contribution graph could not be loaded right now. It is on <a class="link" href="https://github.com/${user}" target="_blank" rel="noopener">my GitHub profile</a>.</p>`;
-      return;
-    }
-    const days = data.contributions;
-    // streaks and totals
-    let total = 0, cur = 0, best = 0, run = 0, busiest = days[0];
-    days.forEach(d => { total += d.count; if (d.count > 0) { run++; best = Math.max(best, run); } else run = 0; if (d.count > busiest.count) busiest = d; });
-    for (let i = days.length - 1; i >= 0; i--) { if (days[i].count > 0) cur++; else if (i !== days.length - 1) break; }
-    const activeDays = days.filter(d => d.count > 0).length;
-    // pad so the first column starts on Sunday
-    const first = new Date(days[0].date + 'T00:00:00');
-    const pad = first.getDay();
-    const cells = [];
-    for (let i = 0; i < pad; i++) cells.push('<i class="pad"></i>');
-    const months = [];
-    days.forEach((d, i) => {
-      const dt = new Date(d.date + 'T00:00:00');
-      const col = Math.floor((i + pad) / 7);
-      const mKey = dt.getFullYear() * 12 + dt.getMonth();
-      if (dt.getDate() <= 7 && (!months.length || months[months.length - 1].key !== mKey)) months.push({ col, key: mKey, label: dt.toLocaleString('en-GB', { month: 'short' }) });
-      const label = `${d.count} contribution${d.count === 1 ? '' : 's'} on ${dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
-      cells.push(`<i data-l="${d.level}" title="${label}" aria-label="${label}"></i>`);
-    });
-    const cols = Math.ceil((days.length + pad) / 7);
-    const fmt = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    host.innerHTML = `
-      <div class="hm-stats">
-        <div><b data-count="${total}">0</b><span>contributions in the last year</span></div>
-        <div><b data-count="${activeDays}">0</b><span>active days</span></div>
-        <div><b data-count="${best}">0</b><span>longest streak, days</span></div>
-        <div><b data-count="${cur}">0</b><span>current streak, days</span></div>
-      </div>
-      <div class="hm-scroll">
-        <div class="hm" style="--cols:${cols}">
-          <div class="hm-months">${months.map(m => `<span style="grid-column:${m.col + 1}">${m.label}</span>`).join('')}</div>
-          <div class="hm-days" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div>
-          <div class="hm-grid" role="img" aria-label="${total} contributions in the last year">${cells.join('')}</div>
-        </div>
-      </div>
-      <div class="hm-foot">
-        <span>Busiest day: ${busiest.count} on ${fmt(busiest.date)}</span>
-        <span class="hm-legend">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</span>
-      </div>`;
-    $$('#heatmap [data-count]').forEach(el => io.observe(el));
-  }
-
-  /* ---- project detail dialog (projects page, ?p=slug deep links) ---- */
-  function projectDialog() {
-    const dlg = $('#project-dialog');
-    if (!dlg) return;
-    const I = window.ICONS;
-    const openSlug = (slug, push) => {
-      const p = window.PROJECTS.find(x => x.slug === slug);
-      if (!p) return;
-      const idx = window.PROJECTS.indexOf(p);
-      const prev = window.PROJECTS[(idx - 1 + window.PROJECTS.length) % window.PROJECTS.length];
-      const next = window.PROJECTS[(idx + 1) % window.PROJECTS.length];
-      const live = p.page ? `<a class="btn btn-ghost" href="${p.page}">${I.arrow} Case page</a>` : (p.live ? `<a class="btn btn-ghost" href="${p.live}" target="_blank" rel="noopener">${I.external} ${p.liveLabel || 'Live'}</a>` : '');
-      dlg.innerHTML = `
-        <article class="pd">
-          <button type="button" class="pd-close" aria-label="Close" data-close>${I.close}</button>
-          <div class="pd-cover"><img src="assets/covers/${p.slug}.svg" alt="" width="640" height="400"></div>
-          <div class="pd-body">
-            <div class="pd-meta"><span class="chip">${p.category}</span><span class="dim">${p.year}</span></div>
-            <h2 class="display t-lg">${p.name}</h2>
-            <p class="pd-tagline">${p.tagline}</p>
-            <p class="muted">${p.summary}</p>
-            <div class="chips">${p.stack.map(s => `<span class="chip">${s}</span>`).join('')}</div>
-            <div class="pd-actions">
-              <a class="btn btn-primary" href="${p.repo}" target="_blank" rel="noopener">${I.code} View code</a>
-              ${live}
-              <button type="button" class="btn btn-ghost" data-copy>${I.external} Copy link</button>
-            </div>
-            <div class="pd-nav">
-              <button type="button" data-go="${prev.slug}">${I.up} ${prev.name}</button>
-              <button type="button" data-go="${next.slug}">${next.name} ${I.up}</button>
-            </div>
-          </div>
-        </article>`;
-      if (!dlg.open) dlg.showModal();
-      const url = new URL(location.href); url.searchParams.set('p', slug);
-      if (push) history.replaceState(null, '', url);
-    };
-    const closeDlg = () => { dlg.close(); };
-    dlg.addEventListener('close', () => { const url = new URL(location.href); url.searchParams.delete('p'); history.replaceState(null, '', url); });
-    dlg.addEventListener('click', async (e) => {
-      if (e.target === dlg) return closeDlg();
-      if (e.target.closest('[data-close]')) return closeDlg();
-      const go = e.target.closest('[data-go]'); if (go) return openSlug(go.dataset.go, true);
-      const cp = e.target.closest('[data-copy]');
-      if (cp) {
-        try { await navigator.clipboard.writeText(location.href); cp.lastChild.textContent = ' Link copied'; } catch (err) { cp.lastChild.textContent = ' ' + location.href; }
-      }
-    });
-    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') $('.pd-nav [data-go]:last-child', dlg).click(); if (e.key === 'ArrowLeft') $('.pd-nav [data-go]:first-child', dlg).click(); });
-    document.addEventListener('click', (e) => { const b = e.target.closest('.project-card .details'); if (b) openSlug(b.dataset.project, true); });
-    const initial = new URLSearchParams(location.search).get('p');
-    if (initial) openSlug(initial, false);
+    if (!host || !window.renderHeatmap) return;
+    const ok = await window.renderHeatmap(host, window.SITE.handle);
+    if (ok) $$('#heatmap [data-count]').forEach(el => io.observe(el));
   }
 
   /* ---- now page ---- */
@@ -424,7 +258,10 @@
     const S = window.SITE, T = window.TIMELINE, K = window.SKILLS, P = window.PROJECTS;
     const short = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
     const work = T.filter(t => t.kind === 'work'), edu = T.filter(t => t.kind === 'education'), awards = T.filter(t => t.kind === 'award');
-    const picks = P.filter(p => p.featured).slice(0, 6);
+    const picks = P.filter(p => p.featured).slice(0, 4);
+    const builds = P.filter(p => /apk/i.test(p.liveLabel || '')).length;
+    const words = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+    const w = (n) => words[n] || String(n);
     host.innerHTML = `
       <header class="rs-head">
         <div>
@@ -441,7 +278,7 @@
       </header>
       <section class="rs-sec">
         <h2>Summary</h2>
-        <p>Two years building native Android apps in Kotlin and Jetpack Compose and the AWS systems behind them: Lambda services, RDS PostgreSQL schemas, S3 and IAM. GATE Computer Science 2026 qualified. Sixteen shipped projects on GitHub, six with installable builds. ${S.availability}.</p>
+        <p>Two years building native Android apps in Kotlin and Jetpack Compose and the AWS systems behind them: Lambda services, RDS PostgreSQL schemas, S3 and IAM. GATE Computer Science 2026 qualified. ${w(P.length).replace(/^./, c => c.toUpperCase())} shipped projects on GitHub, ${w(builds)} with installable Android builds. ${S.availability}.</p>
       </section>
       <section class="rs-sec">
         <h2>Experience</h2>
@@ -466,23 +303,12 @@
       </div>
       <footer class="rs-foot">Generated from atanu.tech on ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. Live version with links: atanu.tech/resume.html</footer>`;
     $$('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
-    if (new URLSearchParams(location.search).get('print') === '1') setTimeout(() => window.print(), 600);
+    if (new URLSearchParams(location.search).get('print') === '1') (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => window.print(), 150));
   }
 
   /* ---- boot ---- */
   document.addEventListener('DOMContentLoaded', () => {
-    featured();
-    renderTimeline();
-    renderSkills();
-    renderNow();
-    renderResume();
-    projectsPage();
-    projectDialog();
-    portraitScrub();
-    contactForm();
-    githubLive();
-    heatmap();
-    observe();
-    timeline();
+    [renderTimeline, renderSkills, renderNow, renderResume, projectsPage, contactForm, githubLive, heatmap, observe, timeline]
+      .forEach(fn => { try { fn(); } catch (e) { console.error(fn.name + ' failed', e); } });
   });
 })();

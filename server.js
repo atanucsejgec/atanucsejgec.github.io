@@ -21,13 +21,14 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  let reqUrl = decodeURIComponent(req.url.split('?')[0]);
+  let reqUrl;
+  try { reqUrl = decodeURIComponent(req.url.split('?')[0]); } catch (e) { res.writeHead(400); return res.end('Bad request'); }
   if (reqUrl === '/') reqUrl = '/index.html';
 
   const filePath = path.normalize(path.join(BASE_DIR, reqUrl));
 
   // Security check: ensure path is within BASE_DIR
-  if (!filePath.startsWith(BASE_DIR)) {
+  if (!(filePath === BASE_DIR || filePath.startsWith(BASE_DIR + path.sep))) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     res.end('403 Forbidden');
     return;

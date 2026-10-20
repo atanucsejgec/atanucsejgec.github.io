@@ -55,13 +55,15 @@
       };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
-      btn.addEventListener('click', () => {
-        const open = drawer.classList.toggle('is-open');
+      const setDrawer = (open) => {
+        drawer.classList.toggle('is-open', open);
         btn.setAttribute('aria-expanded', String(open));
         btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         btn.innerHTML = open ? ICONS.close : ICONS.menu;
-        header.classList.add('is-scrolled');
-      });
+        if (open) header.classList.add('is-scrolled');
+      };
+      btn.addEventListener('click', () => setDrawer(!drawer.classList.contains('is-open')));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setDrawer(false); btn.focus(); } });
     }
   }
 

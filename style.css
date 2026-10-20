@@ -2569,3 +2569,30 @@ a.skill-tile { text-decoration: none; color: inherit; position: relative; }
 .footer-live-home .chip-dot { display: inline-block; vertical-align: middle; margin: 0 6px 2px 0; width: 7px; height: 7px; border-radius: 50%; background: #d4ff32; box-shadow: 0 0 0 0 rgba(212,255,50,.5); animation: repo-pulse 2.2s infinite; }
 .footer-live-home .local-time { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
 .footer-live-home kbd { font: 600 .72rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 2px 5px; border: 1px solid rgba(255,255,255,.25); border-radius: 4px; }
+
+/* ---- v3.2: home extras (Now snapshot, heatmap in spotlight, project dialog hooks). Background and hero untouched. ---- */
+.now-snap { width: 100%; max-width: 960px; margin-top: 16px; padding: 26px 28px; display: grid; gap: 16px; }
+.now-snap-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.now-snap-title { margin: 0; font-size: 1.2rem; font-weight: 700; color: var(--text-white); }
+.now-snap-updated { font-size: .82rem; color: var(--text-muted); }
+.now-snap-updated time { color: var(--text-white); font-weight: 600; }
+.now-snap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.now-snap-list li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--glass-border); }
+.now-snap-k { font-weight: 700; color: var(--accent, var(--lime)); font-size: .9rem; }
+.now-snap-v { color: var(--text-muted); font-size: .95rem; line-height: 1.5; }
+.now-snap-v b { color: var(--text-white); font-weight: 600; }
+.now-snap .next-link { justify-self: start; }
+.repo-heat { grid-column: 1 / -1; min-width: 0; max-width: 100%; padding-top: 24px; border-top: 1px solid var(--glass-border); }
+.repo-spotlight > * { min-width: 0; }
+.repo-heat .hm-stats { margin-bottom: 18px; }
+.repo-heat .hm-stats div { background: rgba(255,255,255,.04); }
+.repo-heat-loading { margin: 0; color: var(--text-muted); font-size: .9rem; }
+button.project-link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.project-link-details { margin-left: auto; color: var(--text-muted); }
+.project-link-details:hover { color: var(--text-white); }
+.footer-search { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.footer-search:hover { color: #fff; }
+.drawer-search { background: none; border: 0; width: 100%; text-align: left; font: inherit; cursor: pointer; }
+/* keyboard users can reach the navbar even while it is visually hidden on the first frame */
+.navbar.navbar-hidden:focus-within { opacity: 1; transform: none; pointer-events: auto; }
+@media (max-width: 640px) { .now-snap-list li { grid-template-columns: 1fr; gap: 4px; } .project-link-details { margin-left: 0; } }

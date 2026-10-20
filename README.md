@@ -44,6 +44,9 @@ assets/js/components.js  <site-header>, <site-footer>, <project-card>, <cta-band
 assets/js/main.js        reveals, counters, portrait scrub, filters, GitHub fetch, heatmap, project dialog, now, resume, form
 assets/js/palette.js     command palette and keyboard shortcuts (loaded on every page, including the home)
 assets/css/palette.css   palette styles, self-contained so the home page can use them too
+assets/js/heatmap.js     contribution heatmap (home spotlight and repositories page), with heatmap.css
+assets/js/project-dialog.js  project details dialog with ?p=slug links (home and projects page), with dialog.css
+assets/js/home-extras.js Now snapshot card and heatmap call on the home page
 assets/covers/*.svg      generated project covers
 assets/frames/           portrait frame sequence used by the hero
 tools/gen_covers.py      cover generator

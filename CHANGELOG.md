@@ -2,6 +2,25 @@
 
 All notable changes to the atanu.tech portfolio. Times are IST (UTC+5:30).
 
+## [3.2.0] — 2026-10-20 20:10 IST
+
+Home page gets the v3.1 components too, and the first review pass is applied. Scrolling background and hero untouched.
+
+### Added (home page)
+- A "Right now" snapshot card under the About pillars: first item of Building, Learning and Looking for from `NOW`, with the updated date and a link to the Now page.
+- The contribution heatmap and streak stats inside the Repository Organizer spotlight.
+- Details on every project card opens the shared project dialog; `index.html?p=slug` deep links work on the home too.
+- A résumé icon button in the hero's social row and a "Résumé (print or PDF)" chip in Contact.
+- Search trigger in the mobile drawer; the footer hint is now a button and reads Ctrl K on non-Mac machines.
+
+### Changed
+- Heatmap and project dialog are shared modules (`assets/js/heatmap.js` + `assets/css/heatmap.css`, `assets/js/project-dialog.js` + `assets/css/dialog.css`) used by the home and the inner pages. The dialog manages focus, Left/Right arrows keep working after a change, Back closes it, and the palette closes it before opening.
+- Heatmap API values are validated and clamped before rendering.
+- Muted grey raised for WCAG AA contrast on dark, chalk and white; the closed mobile drawer is out of the tab order and closes on Escape; the hidden home navbar becomes visible when a keyboard user tabs into it; the palette reports the active option to screen readers.
+- `?cat=` on the projects page no longer breaks the page on odd values; the boot sequence tolerates one failing module.
+- Copy corrected: three apps have APKs (was "six"), final year of B.Tech (was "third"), résumé pointers go to `resume.html`, résumé summary derives its counts from the data file; résumé copy says two A4 pages.
+- Contact form validates before opening the mail app. Home `style.css`/`script.js` cache-busters bumped. Dev server survives malformed URLs.
+
 ## [3.1.0] — 2026-10-20 18:50 IST
 
 Ideas borrowed from the best developer portfolios, added without touching the home page's scrolling background or hero.

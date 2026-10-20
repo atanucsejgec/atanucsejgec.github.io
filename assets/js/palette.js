@@ -84,9 +84,10 @@
     let html = '', group = '';
     items.forEach((it, idx) => {
       if (it.group !== group) { group = it.group; html += `<div class="cp-group">${group}</div>`; }
-      html += `<button type="button" class="cp-item" role="option" data-i="${idx}" aria-selected="${idx === 0}">${it.icon}<span class="cp-label">${esc(it.label)}</span><span class="cp-hint">${esc(it.hint || '')}</span>${it.key ? `<kbd class="cp-key">${it.key}</kbd>` : ''}</button>`;
+      html += `<button type="button" class="cp-item" role="option" id="cp-opt-${idx}" data-i="${idx}" aria-selected="${idx === 0}" tabindex="-1">${it.icon}<span class="cp-label">${esc(it.label)}</span><span class="cp-hint">${esc(it.hint || '')}</span>${it.key ? `<kbd class="cp-key">${it.key}</kbd>` : ''}</button>`;
     });
     list.innerHTML = html;
+    input.setAttribute('aria-activedescendant', 'cp-opt-0');
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
   function setActive(n) {
@@ -94,10 +95,13 @@
     if (!els.length) return;
     active = (n + els.length) % els.length;
     els.forEach((el, i) => el.setAttribute('aria-selected', String(i === active)));
+    input.setAttribute('aria-activedescendant', els[active].id);
     els[active].scrollIntoView({ block: 'nearest' });
   }
   function open() {
     if (!root.hidden) return;
+    if (window.closeProjectDialog) window.closeProjectDialog();
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
     lastFocus = document.activeElement;
     root.hidden = false;
     document.documentElement.classList.add('cp-open');
