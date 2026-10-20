@@ -2,6 +2,27 @@
 
 All notable changes to the atanu.tech portfolio. Times are IST (UTC+5:30).
 
+## [3.0.0] — 2026-10-20 13:30 IST
+
+Multi-page rebuild. One page became seven, with shared web components and a single stylesheet.
+
+### Added
+- Pages: `about.html`, `skills.html`, `experience.html`, `projects.html`, `repositories.html`, `contact.html`, `404.html`.
+- `repositories.html` embeds GitHub Repository Organizer live, plus profile numbers, language counts and recent pushes read from the GitHub API on load.
+- Vanilla web components in `assets/js/components.js`: `<site-header>`, `<site-footer>`, `<project-card>`, `<cta-band>`, `<tech-marquee>`.
+- All content (projects, timeline, skills, tools, links) lives in `assets/js/data.js`; every page reads from it.
+- Sixteen project covers drawn as SVG by `tools/gen_covers.py`, one motif per project. Open Graph image at `assets/img/og-image.png`.
+- Motion: hero line reveal, scroll-scrubbed torn-paper portrait inside a card, mouse spotlight on tiles, magnetic primary buttons, timeline fill, count-up stats, skill bars, View Transitions between pages. All off under `prefers-reduced-motion`.
+- Design spec in `docs/superpowers/specs/2026-10-20-portfolio-v3-design.md`.
+
+### Changed
+- Typeface: Outfit replaced by Bricolage Grotesque (variable optical size and width).
+- Palette re-weighted: coral is the primary accent, lime is reserved for live or status signals, and a chalk light band alternates with the midnight base.
+- SEO: per-page titles, descriptions, canonicals and Open Graph; sitemap lists all seven pages.
+
+### Removed
+- `style.css`, `script.js` (replaced by `assets/css/main.css`, `assets/js/*.js`) and the dev grid overlay.
+
 ## [2.1.0] — 2026-09-15 21:45 IST
 
 Favicon suite, PWA manifest, and structured assets folder.

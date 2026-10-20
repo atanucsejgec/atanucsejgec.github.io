@@ -1,11 +1,11 @@
 {
   "name": "Atanu Biswas | Atanu Tech",
   "short_name": "Atanu Tech",
-  "description": "Portfolio of Atanu Biswas — Software Engineer & Cloud Architect",
+  "description": "Portfolio of Atanu Biswas: Android apps, AWS backends and algorithms",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0c1222",
-  "theme_color": "#0c1222",
+  "background_color": "#0f1628",
+  "theme_color": "#0f1628",
   "icons": [
     {
       "src": "assets/icons/android-chrome-192x192.png",

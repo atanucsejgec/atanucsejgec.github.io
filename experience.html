@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f1628">
+  <title>Experience | Atanu Biswas</title>
+  <meta name="description" content="Atanu Biswas's experience: two years as App Developer and AWS Architecture intern at Crontel Technologies, UI/UX and front-end at Smart Class Connect, GATE CS 2026 qualified, B.Tech CSE at JGEC.">
+  <meta name="author" content="Atanu Biswas">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://atanu.tech/experience.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://atanu.tech/experience.html">
+  <meta property="og:title" content="Experience | Atanu Biswas">
+  <meta property="og:description" content="Crontel Technologies, Smart Class Connect, GATE CS 2026 and a degree in progress.">
+  <meta property="og:image" content="https://atanu.tech/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/components.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <site-header current="experience"></site-header>
+
+  <main class="page">
+    <section class="page-hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Home</a><span>/</span><span>Experience</span></p>
+        <h1 class="display">Where I have<br>been working.</h1>
+        <p class="lede">Two internships that overlapped with the degree, a national exam in between, and the schools that got me here. Newest first.</p>
+      </div>
+    </section>
+
+    <section class="section band-chalk">
+      <div class="wrap">
+        <div class="grid">
+          <div style="grid-column: span 4">
+            <div class="reveal" style="position: sticky; top: 100px;">
+              <h2 class="t-lg">The short version</h2>
+              <ul class="now-list" style="margin-top:20px; padding:0">
+                <li><span class="k" style="color:var(--ink)">Work</span><span class="v" style="color:var(--ink-muted)">Crontel Technologies, Smart Class Connect</span></li>
+                <li><span class="k" style="color:var(--ink)">Exam</span><span class="v" style="color:var(--ink-muted)">GATE CS 2026, score 278</span></li>
+                <li><span class="k" style="color:var(--ink)">Degree</span><span class="v" style="color:var(--ink-muted)">B.Tech CSE, JGEC, 2027</span></li>
+                <li><span class="k" style="color:var(--ink)">Next</span><span class="v" style="color:var(--ink-muted)">Internships now, full-time from 2027</span></li>
+              </ul>
+              <p style="margin-top:24px"><a class="btn btn-ink" href="contact.html">Ask for a résumé</a></p>
+            </div>
+          </div>
+          <div style="grid-column: span 8">
+            <div class="timeline timeline-wide" id="timeline"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head split reveal">
+          <h2 class="display t-xl">What the Crontel work looked like.</h2>
+          <p class="lede">The internship that turned into two years. A few of the problems, in plain terms.</p>
+        </div>
+        <div class="grid reveal-stagger">
+          <article class="tile" style="grid-column: span 4; padding: 28px;">
+            <h3 class="t-md">Screens that stay fast offline</h3>
+            <p class="muted" style="margin-top:10px">Compose screens backed by Room so the app opens with the last known data on a bad connection, then reconciles when the network returns.</p>
+          </article>
+          <article class="tile" style="grid-column: span 4; padding: 28px;">
+            <h3 class="t-md">A schema the queries agree with</h3>
+            <p class="muted" style="margin-top:10px">Designed the RDS PostgreSQL schema around the hot queries, added the indexes they needed and set up connection pooling in front of the database.</p>
+          </article>
+          <article class="tile" style="grid-column: span 4; padding: 28px;">
+            <h3 class="t-md">Least-privilege by default</h3>
+            <p class="muted" style="margin-top:10px">Every Lambda function and S3 bucket got its own narrow IAM role, so a bug in one handler could not read what it did not need.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <cta-band title="Hiring for Android or cloud?" text="I am available for internships now and full-time roles from 2027. Let us talk about what you are building."></cta-band>
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>

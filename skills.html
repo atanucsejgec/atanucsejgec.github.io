@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f1628">
+  <title>Skills | Atanu Biswas</title>
+  <meta name="description" content="Atanu Biswas's technical skills: Kotlin and Jetpack Compose, AWS Lambda, RDS and S3, PostgreSQL, C++ algorithms, PyTorch and TensorFlow, and browser tools in plain JavaScript.">
+  <meta name="author" content="Atanu Biswas">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://atanu.tech/skills.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://atanu.tech/skills.html">
+  <meta property="og:title" content="Skills | Atanu Biswas">
+  <meta property="og:description" content="Android, cloud, computer science fundamentals, machine learning and the web, with honest levels.">
+  <meta property="og:image" content="https://atanu.tech/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/components.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <site-header current="skills"></site-header>
+
+  <main class="page">
+    <section class="page-hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Home</a><span>/</span><span>Skills</span></p>
+        <h1 class="display">What I work with,<br>and how well.</h1>
+        <p class="lede">The numbers are my own honest estimate out of a hundred: how confident I would be shipping production code with that tool tomorrow, without a tutorial open. They move as I learn.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="skill-groups" id="skill-groups"></div>
+      </div>
+    </section>
+
+    <section class="section band-deep">
+      <div class="wrap">
+        <div class="section-head split reveal">
+          <h2 class="display t-xl">How one of my apps is wired.</h2>
+          <p class="lede">The shape I built at Crontel Technologies, and the one I reach for by default: a Compose client, serverless functions, a relational store.</p>
+        </div>
+        <div class="arch reveal">
+          <ol class="arch-steps">
+            <li><div><b>Compose screen</b><p>A Kotlin ViewModel exposes StateFlow. Room caches the last known data so the app opens instantly offline.</p></div></li>
+            <li><div><b>Retrofit over HTTPS</b><p>Typed API calls with coroutine suspend functions. Auth tokens attached by an OkHttp interceptor.</p></div></li>
+            <li><div><b>API Gateway and Lambda</b><p>Small Python or Kotlin handlers, one per use case. Cold starts kept short by keeping dependencies thin.</p></div></li>
+            <li><div><b>RDS PostgreSQL</b><p>A normalised schema with the indexes the hot queries need. Connection pooling in front, nightly snapshots behind.</p></div></li>
+            <li><div><b>S3 and IAM</b><p>Media goes straight to S3 with pre-signed URLs. Every function gets the narrowest IAM role that still works.</p></div></li>
+          </ol>
+          <svg viewBox="0 0 640 500" role="img" aria-label="Diagram: Android app talks to API Gateway and Lambda, which read and write RDS PostgreSQL and S3">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#a7b0c4"/></marker>
+            </defs>
+            <!-- phone -->
+            <rect x="40" y="120" width="130" height="240" rx="22" fill="#161f36" stroke="rgba(236,240,255,.18)"/>
+            <rect x="54" y="140" width="102" height="180" rx="12" fill="#0f1628"/>
+            <rect x="66" y="156" width="78" height="14" rx="7" fill="#ff4f5e"/>
+            <rect x="66" y="180" width="60" height="8" rx="4" fill="rgba(255,255,255,.3)"/>
+            <rect x="66" y="196" width="78" height="8" rx="4" fill="rgba(255,255,255,.18)"/>
+            <rect x="66" y="212" width="50" height="8" rx="4" fill="rgba(255,255,255,.18)"/>
+            <rect x="66" y="250" width="78" height="40" rx="10" fill="rgba(255,79,94,.18)"/>
+            <text x="105" y="390" text-anchor="middle" fill="#eef1f8" font-family="Bricolage Grotesque, system-ui" font-size="15" font-weight="600">Android app</text>
+            <text x="105" y="410" text-anchor="middle" fill="#a7b0c4" font-family="Bricolage Grotesque, system-ui" font-size="12">Kotlin, Compose, Room</text>
+            <!-- gateway + lambda -->
+            <rect x="250" y="180" width="150" height="120" rx="18" fill="#161f36" stroke="rgba(236,240,255,.18)"/>
+            <path d="M300 215 l-18 25 18 25M350 215 l18 25-18 25" fill="none" stroke="#7cc4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="325" y="330" text-anchor="middle" fill="#eef1f8" font-family="Bricolage Grotesque, system-ui" font-size="15" font-weight="600">API Gateway + Lambda</text>
+            <text x="325" y="350" text-anchor="middle" fill="#a7b0c4" font-family="Bricolage Grotesque, system-ui" font-size="12">Python or Kotlin handlers</text>
+            <!-- db -->
+            <g transform="translate(480 80)">
+              <ellipse cx="60" cy="20" rx="56" ry="18" fill="#1c2742" stroke="rgba(236,240,255,.18)"/>
+              <path d="M4 20v70c0 10 25 18 56 18s56-8 56-18V20" fill="#161f36" stroke="rgba(236,240,255,.18)"/>
+              <ellipse cx="60" cy="20" rx="56" ry="18" fill="none" stroke="rgba(236,240,255,.18)"/>
+              <path d="M4 55c0 10 25 18 56 18s56-8 56-18" fill="none" stroke="rgba(236,240,255,.18)"/>
+              <text x="60" y="140" text-anchor="middle" fill="#eef1f8" font-family="Bricolage Grotesque, system-ui" font-size="15" font-weight="600">RDS PostgreSQL</text>
+            </g>
+            <!-- s3 -->
+            <g transform="translate(480 300)">
+              <path d="M10 20 60 0l50 20v70l-50 20-50-20z" fill="#161f36" stroke="rgba(236,240,255,.18)"/>
+              <path d="M10 20l50 20 50-20M60 40v70" fill="none" stroke="rgba(236,240,255,.18)"/>
+              <circle cx="60" cy="40" r="6" fill="#d4ff32"/>
+              <text x="60" y="140" text-anchor="middle" fill="#eef1f8" font-family="Bricolage Grotesque, system-ui" font-size="15" font-weight="600">S3 + IAM</text>
+            </g>
+            <!-- flows -->
+            <path class="flow" d="M172 240 H248" fill="none" stroke="#a7b0c4" stroke-width="2" marker-end="url(#arr)"/>
+            <path class="flow" d="M402 220 C440 220 450 140 476 140" fill="none" stroke="#a7b0c4" stroke-width="2" marker-end="url(#arr)"/>
+            <path class="flow" d="M402 260 C440 260 450 350 476 350" fill="none" stroke="#a7b0c4" stroke-width="2" marker-end="url(#arr)"/>
+            <path class="flow" d="M172 345 C210 430 420 476 526 414" fill="none" stroke="#d4ff32" stroke-width="2" stroke-opacity=".8" marker-end="url(#arr)"/>
+            <text x="330" y="492" text-anchor="middle" fill="#d4ff32" font-family="Bricolage Grotesque, system-ui" font-size="12">media goes straight to S3 with a pre-signed URL</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-chalk">
+      <div class="wrap">
+        <div class="section-head split reveal">
+          <h2 class="display t-xl">Tools on the bench.</h2>
+          <p class="lede">The everyday kit around the core skills.</p>
+        </div>
+        <div class="tools-cloud reveal-stagger" id="tools"></div>
+      </div>
+    </section>
+
+    <cta-band title="Need one of these skills on your team?" text="Tell me about the project. I will say honestly whether I am the right fit."></cta-band>
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>

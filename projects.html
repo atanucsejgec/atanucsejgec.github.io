@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f1628">
+  <title>Projects | Atanu Biswas</title>
+  <meta name="description" content="Sixteen projects by Atanu Biswas: Android apps in Kotlin and Jetpack Compose, browser tools in plain JavaScript and Python automation. Every one links to its source.">
+  <meta name="author" content="Atanu Biswas">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://atanu.tech/projects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://atanu.tech/projects.html">
+  <meta property="og:title" content="Projects | Atanu Biswas">
+  <meta property="og:description" content="Android apps, browser tools and automation, filterable by platform.">
+  <meta property="og:image" content="https://atanu.tech/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/components.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body class="projects-page">
+  <site-header current="projects"></site-header>
+
+  <main class="page">
+    <section class="page-hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Home</a><span>/</span><span>Projects</span></p>
+        <h1 class="display">Things I have<br>actually shipped.</h1>
+        <p class="lede">Sixteen projects pulled from my GitHub, each with its source and, where one exists, a build or a live page. Filter by platform. The rest of the 57 repositories are on the <a class="link" href="repositories.html">repositories page</a>.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="filters" id="filters" role="group" aria-label="Filter projects by platform" style="margin-bottom:28px"></div>
+        <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+        <div style="margin-top:40px; display:flex; gap:12px; flex-wrap:wrap; align-items:center">
+          <a class="btn btn-ghost" href="https://github.com/atanucsejgec?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub</a>
+          <a class="link" href="repositories.html">Or browse them as folders</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-chalk">
+      <div class="wrap">
+        <div class="section-head split reveal">
+          <h2 class="display t-xl">How I pick what to build.</h2>
+          <p class="lede">A pattern you will notice across the list.</p>
+        </div>
+        <div class="principles reveal-stagger">
+          <article class="card principle">
+            <h3>It should run without a server</h3>
+            <p>Markdown to Printable, the banner designer, the repository organizer and Telegram Drive all run entirely in the browser. No backend to pay for, nothing to leak.</p>
+          </article>
+          <article class="card principle">
+            <h3>It should read something real</h3>
+            <p>NetPulse reads the Telephony API. Local Share serves your actual files. VoiceStock turns speech into rows. I learn the most from APIs that talk to hardware or the outside world.</p>
+          </article>
+          <article class="card principle">
+            <h3>It should have a build</h3>
+            <p>Six of the Android apps have an APK you can install today. A repository without a release is a draft, and I try not to leave drafts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <cta-band title="Want one of these for your product?" text="Most of them started as a request from a friend or a team. Tell me yours."></cta-band>
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>

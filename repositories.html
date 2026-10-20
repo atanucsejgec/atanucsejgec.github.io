@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f1628">
+  <title>Repositories | Atanu Biswas</title>
+  <meta name="description" content="Browse all of Atanu Biswas's GitHub repositories as language folders with GitHub Repository Organizer, a browser tool he built on the GitHub REST API. Live stats and recent pushes included.">
+  <meta name="author" content="Atanu Biswas">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://atanu.tech/repositories.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://atanu.tech/repositories.html">
+  <meta property="og:title" content="Repositories | Atanu Biswas">
+  <meta property="og:description" content="57 repositories, filed like a file manager, with the tool I built to do it.">
+  <meta property="og:image" content="https://atanu.tech/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.github.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/components.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GitHub Repository Organizer",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web browser",
+    "url": "https://atanucsejgec.github.io/GitHub_Repository_Organizer/",
+    "codeRepository": "https://github.com/atanucsejgec/GitHub_Repository_Organizer",
+    "author": { "@id": "https://atanu.tech/#person" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <site-header current="repositories"></site-header>
+
+  <main class="page">
+    <section class="page-hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="repo-hero">
+          <div>
+            <p class="crumbs"><a href="index.html">Home</a><span>/</span><span>Repositories</span></p>
+            <h1 class="display">My GitHub,<br>as a file manager.</h1>
+            <p class="lede">Fifty-seven repositories is too many for a flat list. So I wrote GitHub Repository Organizer: it reads any account through the GitHub REST API and files the repositories into language folders you can open, search and inspect down to the file tree. It is running live below, pointed at my own account.</p>
+            <div class="hero-actions" style="margin-top:28px">
+              <a class="btn btn-primary" href="#organizer">Jump to the explorer</a>
+              <a class="btn btn-ghost" href="https://github.com/atanucsejgec/GitHub_Repository_Organizer" target="_blank" rel="noopener">Source on GitHub</a>
+              <a class="btn btn-ghost" href="https://atanucsejgec.github.io/GitHub_Repository_Organizer/" target="_blank" rel="noopener">Open full screen</a>
+            </div>
+          </div>
+          <div class="feature-list reveal-stagger">
+            <div class="feature"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><b>Language folders</b><p>Android and Kotlin, Web, Python, C++ and more, sorted automatically.</p></div>
+            <div class="feature"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6M6 9h8M8 13h8M10 17h6"/></svg></span><b>File tree explorer</b><p>A VS Code-style recursive tree with sizes, fetched lazily and cached.</p></div>
+            <div class="feature"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><b>Instant search</b><p>Filters names, descriptions and file paths as you type.</p></div>
+            <div class="feature"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.5 12.5 20 3M15 8l2 2M18 5l2 2"/></svg></span><b>Private repos with a token</b><p>Add a personal access token in settings; it stays in your browser.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="section-head split reveal">
+          <h2 class="display t-xl">Right now on my account.</h2>
+          <p class="lede">Pulled from the GitHub API when you opened this page, so the numbers are not a screenshot.</p>
+        </div>
+        <div class="repo-stats reveal" id="repo-stats">
+          <div class="card"><b class="skeleton">00</b><span class="skeleton">loading</span></div>
+          <div class="card"><b class="skeleton">00</b><span class="skeleton">loading</span></div>
+          <div class="card"><b class="skeleton">00</b><span class="skeleton">loading</span></div>
+          <div class="card"><b class="skeleton">00</b><span class="skeleton">loading</span></div>
+        </div>
+        <div class="grid" style="margin-top:28px">
+          <div class="card" style="grid-column: span 5">
+            <h3 class="t-md" style="margin-bottom:18px">Languages by repository count</h3>
+            <div class="lang-bars" id="lang-bars"><div class="skeleton" style="height:120px"></div></div>
+          </div>
+          <div style="grid-column: span 7">
+            <h3 class="t-md" style="margin-bottom:18px">Most recently pushed</h3>
+            <div class="recent" id="recent"><div class="card skeleton" style="height:140px"></div><div class="card skeleton" style="height:140px"></div><div class="card skeleton" style="height:140px"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="organizer" aria-labelledby="org-title">
+      <div class="wrap">
+        <div class="section-head split reveal">
+          <h2 class="display t-xl" id="org-title">The explorer, live.</h2>
+          <p class="lede">Click a folder, then a repository, to walk its files. Add a token in its settings if you hit the public rate limit.</p>
+        </div>
+        <div class="embed reveal">
+          <div class="bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="url">atanucsejgec.github.io/GitHub_Repository_Organizer/?user=atanucsejgec</span>
+            <a class="btn btn-ghost btn-sm" href="https://atanucsejgec.github.io/GitHub_Repository_Organizer/?user=atanucsejgec" target="_blank" rel="noopener" tabindex="-1">Full screen</a>
+          </div>
+          <iframe src="https://atanucsejgec.github.io/GitHub_Repository_Organizer/?user=atanucsejgec" title="GitHub Repository Organizer showing Atanu Biswas's repositories" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allow="clipboard-write"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-chalk">
+      <div class="wrap">
+        <div class="section-head split reveal">
+          <h2 class="display t-xl">How it is built.</h2>
+          <p class="lede">About 1,300 lines of plain JavaScript, no framework and no build step. Structure that is easy to read in one sitting.</p>
+        </div>
+        <div class="principles reveal-stagger">
+          <article class="card principle">
+            <h3>Hash router</h3>
+            <p>Three routes: the folder grid, a category, a repository. Back and forward buttons work and every view has a shareable URL.</p>
+          </article>
+          <article class="card principle">
+            <h3>Git Trees API, lazily</h3>
+            <p>A repository's tree is fetched only when you open it and cached in memory, so browsing stays inside the 60-request public limit.</p>
+          </article>
+          <article class="card principle">
+            <h3>Token stays local</h3>
+            <p>A personal access token raises the limit to 5,000 requests an hour and unlocks private repositories. It lives in localStorage and never leaves the browser.</p>
+          </article>
+        </div>
+        <p style="margin-top:28px"><a class="link" href="https://github.com/atanucsejgec/GitHub_Repository_Organizer#readme" target="_blank" rel="noopener">Read the full README and architecture notes</a></p>
+      </div>
+    </section>
+
+    <cta-band title="Want this for your own account?" text="Open the organizer, type any GitHub username and it files their repositories the same way. It is MIT licensed."></cta-band>
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>
