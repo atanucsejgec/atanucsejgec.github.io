@@ -1,0 +1,13 @@
+/* Mouse pointer: a green terminal arrow, and </> on anything you can press. The blinking _ and the falling characters
+   are in cursor.js. Only with a real mouse; text fields keep the normal text pointer. */
+@media (hover: hover) and (pointer: fine) {
+  html { cursor: url('../cursor/arrow.svg') 4 3, auto; }
+  a, button, summary, label[for], [role="button"], [role="option"], .h-obj, .cp-item, .cp-backdrop { cursor: url('../cursor/link.svg') 2 2, pointer !important; }
+  .h-obj:active { cursor: grabbing !important; }
+}
+.cur { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; font: 700 15px/1 ui-monospace, Menlo, Consolas, monospace; color: #0a8a4e; user-select: none; }
+[data-theme="dark"] .cur { color: #43f09a; text-shadow: 0 0 8px rgba(67, 240, 154, .7); }
+.cur.line { width: 10px; height: 3px; background: currentColor; border-radius: 1px; opacity: 0; }
+.cur.line.on { animation: cur-blink 1s steps(1) infinite; }
+@keyframes cur-blink { 0% { opacity: 1; } 55% { opacity: 0; } }
+@media print { .cur { display: none; } }

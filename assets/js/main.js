@@ -171,10 +171,10 @@
       const btn = $('button[type="submit"]', form);
       btn.disabled = true; btn.textContent = 'Sending';
       if (!id) {
-        const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`);
-        location.href = `mailto:${window.SITE.email}?subject=${encodeURIComponent(data.get('subject') || 'Hello from atanu.tech')}&body=${body}`;
-        status.className = 'form-status ok'; status.textContent = 'Your email app should open with the message filled in.';
-        btn.disabled = false; btn.textContent = 'Send message';
+        const text = `${data.get('subject') ? data.get('subject') + '\n\n' : ''}${data.get('message')}\n\n${data.get('name')}`;
+        window.open(`${window.SITE.telegram}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        status.className = 'form-status ok'; status.textContent = 'Telegram should open with your message filled in. Press send there.';
+        btn.disabled = false; btn.textContent = 'Send on Telegram';
         return;
       }
       try {
@@ -183,9 +183,9 @@
         form.reset();
         status.className = 'form-status ok'; status.textContent = 'Sent. I reply within a day.';
       } catch (err) {
-        status.className = 'form-status err'; status.textContent = `Could not send. Email me directly at ${window.SITE.email}.`;
+        status.className = 'form-status err'; status.textContent = `Could not send. Message me on Telegram instead: @Atanucse.`;
       }
-      btn.disabled = false; btn.textContent = 'Send message';
+      btn.disabled = false; btn.textContent = 'Send on Telegram';
     });
   }
 
@@ -245,7 +245,7 @@
         <h2 class="t-md">${title}</h2>
         <ol>${list.map(x => `<li><b>${x.t}</b><p>${x.d}</p></li>`).join('')}</ol>
       </section>`;
-    host.innerHTML = block('Building', N.building, '#ff4f5e') + block('Learning', N.learning, '#d4ff32') + block('Looking for', N.looking, '#7cc4ff');
+    host.innerHTML = block('Building', N.building, '#7d9bff') + block('Learning', N.learning, '#d4ff32') + block('Looking for', N.looking, '#7cc4ff');
     const uses = $('#uses');
     if (uses) uses.innerHTML = N.uses.map(u => `<div class="use-row"><span class="k">${u.k}</span><div class="chips">${u.v.map(v => `<span class="chip">${v}</span>`).join('')}</div></div>`).join('');
     $$('.now-updated').forEach(el => { el.textContent = new Date(N.updated + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); el.setAttribute('datetime', N.updated); });
@@ -269,7 +269,6 @@
           <p class="rs-role">Android and AWS engineer. B.Tech Computer Science, class of 2027.</p>
         </div>
         <ul class="rs-contact">
-          <li><a href="mailto:${S.email}">${S.email}</a></li>
           <li><a href="https://atanu.tech">atanu.tech</a></li>
           <li><a href="${S.github}">${short(S.github)}</a></li>
           <li><a href="${S.linkedin}">${short(S.linkedin)}</a></li>

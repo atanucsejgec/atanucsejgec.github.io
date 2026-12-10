@@ -20,7 +20,7 @@
   padding: 10px 12px; border-radius: 10px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
 }
 .cp-item svg { width: 18px; height: 18px; color: #a7b0c4; }
-.cp-item[aria-selected="true"] { background: rgba(255, 79, 94, .16); }
+.cp-item[aria-selected="true"] { background: rgba(125, 155, 255, .16); }
 .cp-item[aria-selected="true"] svg, .cp-item[aria-selected="true"] .cp-hint { color: #ffd6da; }
 .cp-label { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cp-hint { color: #6f7a93; font-size: .85rem; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; justify-self: end; }

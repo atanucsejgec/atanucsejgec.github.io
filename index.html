@@ -3,8 +3,9 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0c1222">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f5fd6">
+  <script src="assets/js/theme.js"></script>
 
   <!-- Favicon & Browser Tab Icons -->
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -15,9 +16,9 @@
   <link rel="manifest" href="site.webmanifest">
 
   <!-- Primary SEO Meta Tags -->
-  <title>Atanu Biswas | Atanu Tech — Software Engineer &amp; Cloud Architect</title>
-  <meta name="title" content="Atanu Biswas | Atanu Tech — Software Engineer &amp; Cloud Architect">
-  <meta name="description" content="Official portfolio of Atanu Biswas (Atanu Tech) — Software Engineer &amp; Full-Stack Architect specializing in Android (Kotlin), AWS Cloud, PostgreSQL, C++ DSA, and AI/ML. B.Tech CSE at JGEC &amp; GATE CS 2026 Qualified.">
+  <title>Atanu Biswas | Atanu Tech — Android, AWS and everyday tools</title>
+  <meta name="title" content="Atanu Biswas | Atanu Tech — Android, AWS and everyday tools">
+  <meta name="description" content="Portfolio of Atanu Biswas: Android apps, Linux tools and browser extensions you can download today. B.Tech CSE at JGEC, GATE CS 2026 qualified, two years of Android and AWS at Crontel Technologies.">
   <meta name="keywords" content="Atanu Biswas, Atanu Tech, atanu.tech, atanucsejgec, Atanu, Software Engineer, Android Developer, AWS Cloud Architect, Jalpaiguri Government Engineering College, GATE CS 2026">
   <meta name="author" content="Atanu Biswas">
   <meta name="robots" content="index, follow">
@@ -26,17 +27,17 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://atanu.tech/">
-  <meta property="og:title" content="Atanu Biswas | Atanu Tech — Software Engineer &amp; Cloud Architect">
-  <meta property="og:description" content="Official portfolio of Atanu Biswas (Atanu Tech) — Software Engineer &amp; Full-Stack Architect. Explore projects, engineering credentials, and tech stack.">
-  <meta property="og:image" content="https://atanu.tech/assets/frames/ezgif-frame-008.jpg">
+  <meta property="og:title" content="Atanu Biswas | Atanu Tech — Android, AWS and everyday tools">
+  <meta property="og:description" content="Android apps, Linux tools and browser extensions you can download today.">
+  <meta property="og:image" content="https://atanu.tech/assets/img/og-image.jpg">
   <meta property="og:site_name" content="Atanu Tech">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://atanu.tech/">
-  <meta name="twitter:title" content="Atanu Biswas | Atanu Tech — Software Engineer &amp; Cloud Architect">
-  <meta name="twitter:description" content="Official portfolio of Atanu Biswas (Atanu Tech) — Software Engineer &amp; Full-Stack Architect.">
-  <meta name="twitter:image" content="https://atanu.tech/assets/frames/ezgif-frame-008.jpg">
+  <meta name="twitter:title" content="Atanu Biswas | Atanu Tech — Android, AWS and everyday tools">
+  <meta name="twitter:description" content="Portfolio of Atanu Biswas: Android apps, Linux tools and browser extensions you can download today. B.Tech CSE at JGEC, GATE CS 2026 qualified, two years of Android and AWS at Crontel Technologies.">
+  <meta name="twitter:image" content="https://atanu.tech/assets/img/og-image.jpg">
 
   <!-- Google Structured Data (JSON-LD Schema) for Google Knowledge Graph -->
   <script type="application/ld+json">
@@ -49,9 +50,8 @@
         "name": "Atanu Biswas",
         "alternateName": ["Atanu Tech", "atanucsejgec", "Atanu"],
         "url": "https://atanu.tech/",
-        "image": "https://atanu.tech/assets/frames/ezgif-frame-008.jpg",
-        "jobTitle": "Software Engineer & Cloud Architect",
-        "email": "mailto:atanubiswas7450@gmail.com",
+        "image": "https://atanu.tech/assets/img/og-image.jpg",
+        "jobTitle": "Software Engineer",
         "alumniOf": {
           "@type": "CollegeOrUniversity",
           "name": "Jalpaiguri Government Engineering College"
@@ -77,951 +77,148 @@
     ]
   }
   </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/frames/ezgif-frame-001.jpg">
-  <link rel="stylesheet" href="style.css?v=20261020">
+  <link rel="preload" as="image" href="assets/me/hero.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/funnel-display.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/palette.css">
-  <link rel="stylesheet" href="assets/css/heatmap.css">
   <link rel="stylesheet" href="assets/css/dialog.css">
-</head>
-
-<body>
-  <!-- Reading progress (lime → coral) -->
-  <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></div>
-
-  <!-- Canvas Scroll Animation Background -->
-  <canvas id="canvas" aria-hidden="true"></canvas>
-
-  <!-- Section dot navigation (desktop) -->
-  <nav class="dot-nav" aria-label="Sections">
-    <a href="#hero" class="dot-link" data-section="hero"><span class="dot-label">Intro</span><span class="dot"></span></a>
-    <a href="#about" class="dot-link" data-section="about"><span class="dot-label">About</span><span class="dot"></span></a>
-    <a href="#skills" class="dot-link" data-section="skills"><span class="dot-label">Skills</span><span class="dot"></span></a>
-    <a href="#experience" class="dot-link" data-section="experience"><span class="dot-label">Journey</span><span class="dot"></span></a>
-    <a href="#projects" class="dot-link" data-section="projects"><span class="dot-label">Projects</span><span class="dot"></span></a>
-    <a href="#explore" class="dot-link" data-section="explore"><span class="dot-label">Explore</span><span class="dot"></span></a>
-    <a href="#contact" class="dot-link" data-section="contact"><span class="dot-label">Contact</span><span class="dot"></span></a>
-  </nav>
-
-  <!-- Overlay Container for Sections -->
-  <div class="content-wrapper">
-
-    <!-- Header / Navigation (hidden on the first frame, appears once you leave the hero) -->
-    <header class="navbar navbar-hidden">
-      <div class="nav-container">
-        <a href="#hero" class="nav-brand">
-          <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="3" y="3" width="16" height="16" rx="4" stroke="#ff4757" stroke-width="2.5" />
-            <rect x="13" y="13" width="16" height="16" rx="4" stroke="#ffffff" stroke-width="2.5" />
-            <circle cx="11" cy="11" r="2" fill="#ff4757" />
-            <circle cx="21" cy="21" r="2" fill="#d4ff32" />
-          </svg>
-          <div class="brand-text">
-            <span class="brand-title">ATANU BISWAS</span>
-            <span class="brand-sub">ATANU TECH • ENGINEER</span>
-          </div>
-        </a>
-
-        <nav class="nav-links" aria-label="Primary">
-          <a href="about.html" class="nav-link" data-section="about">About</a>
-          <a href="skills.html" class="nav-link" data-section="skills">Skills</a>
-          <a href="experience.html" class="nav-link" data-section="experience">Journey</a>
-          <a href="projects.html" class="nav-link" data-section="projects">Projects</a>
-          <a href="repositories.html" class="nav-link">Repositories</a>
-          <a href="resume.html" class="nav-link">Resume</a>
-        </nav>
-
-        <div class="nav-actions">
-          <button class="kbd-btn nav-search" type="button" data-palette-open aria-label="Search pages, projects and actions">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span>Search</span><kbd>⌘K</kbd>
-          </button>
-          <a href="contact.html" class="nav-btn-contact">
-            <span>Contact</span>
-            <div class="arrow-circle">
-              <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </div>
-          </a>
-          <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile drawer -->
-      <div class="mobile-drawer" id="mobile-drawer">
-        <a href="about.html" class="drawer-link">About</a>
-        <a href="skills.html" class="drawer-link">Skills</a>
-        <a href="experience.html" class="drawer-link">Journey</a>
-        <a href="projects.html" class="drawer-link">Projects</a>
-        <a href="repositories.html" class="drawer-link">Repositories</a>
-        <a href="now.html" class="drawer-link">Now</a>
-        <a href="resume.html" class="drawer-link">Resume</a>
-        <a href="contact.html" class="drawer-link drawer-link-accent">Contact</a>
-        <button type="button" class="drawer-link drawer-search" data-palette-open>Search the site</button>
-      </div>
-    </header>
-
-    <!-- SECTION 1: HERO -->
-    <section class="section hero-section" id="hero">
-      <div class="hero-split-layout">
-
-        <!-- Editorial introduction -->
-        <div class="editorial-intro-card scroll-in-out-trigger kinetic-group">
-          <div class="editorial-header">
-            <span class="editorial-kicker kinetic-line">Hello, I am</span>
-            <span class="editorial-subkicker kinetic-line">A passionate software engineer</span>
-          </div>
-
-          <h1 class="editorial-title kinetic-title kinetic-line">
-            Atanu Biswas<span class="editorial-dot">.</span>
-          </h1>
-
-          <!-- Role chips / rotator -->
-          <div class="editorial-roles-wrap kinetic-line">
-            <div class="role-badge-row">
-              <span class="role-chip active"><span class="chip-dot"></span>Android Developer</span>
-              <span class="role-chip"><span class="chip-dot"></span>AWS Cloud Engineer</span>
-              <span class="role-chip"><span class="chip-dot"></span>Python Developer</span>
-            </div>
-            <div class="role-badge-row">
-              <span class="role-chip"><span class="chip-dot"></span>PostgreSQL Database</span>
-              <span class="role-chip"><span class="chip-dot"></span>DSA Practitioner (C++)</span>
-              <span class="role-chip"><span class="chip-dot"></span>AI/ML Engineer</span>
-            </div>
-          </div>
-
-          <p class="editorial-desc kinetic-line">
-            <span class="kinetic-line">Passionate software engineer building resilient AWS cloud infrastructures,</span>
-            <span class="kinetic-line">high-performance native Android applications, optimized PostgreSQL databases,</span>
-            <span class="kinetic-line">robust algorithms in C++, and cutting-edge AI/ML models.</span>
-          </p>
-
-          <!-- Social icons -->
-          <div class="editorial-social-row kinetic-line">
-            <a href="https://github.com/atanucsejgec" target="_blank" rel="noopener noreferrer" class="social-circle-btn magnetic" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
-              </svg>
-            </a>
-            <a href="https://www.linkedin.com/in/atanucsejgec" target="_blank" rel="noopener noreferrer" class="social-circle-btn magnetic" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.75a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28z" />
-              </svg>
-            </a>
-            <a href="https://t.me/Atanucse" target="_blank" rel="noopener noreferrer" class="social-circle-btn magnetic" aria-label="Telegram">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.19-.08-.05-.19-.02-.27 0-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.49 1.02-.75 3.99-1.74 6.66-2.88 7.99-3.44 3.8-1.58 4.59-1.86 5.11-1.87.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.13-.04.22z" />
-              </svg>
-            </a>
-            <a href="mailto:atanubiswas7450@gmail.com" class="social-circle-btn magnetic" aria-label="Email">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
-            </a>
-            <a href="resume.html" class="social-circle-btn magnetic" aria-label="Résumé" title="Résumé">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-                <path d="M14 3v5h5M9 13h6M9 17h6" />
-              </svg>
-            </a>
-          </div>
-
-          <!-- CTA + hand-drawn arrow -->
-          <div class="editorial-cta-wrap kinetic-line">
-            <a href="#projects" class="btn-editorial-coral magnetic">
-              See my projects
-            </a>
-
-            <svg class="editorial-dashed-arrow" viewBox="0 0 170 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path class="arrow-path" d="M 10 55 C 40 85, 75 105, 85 75 C 95 45, 50 35, 60 75 C 70 115, 120 75, 150 15"
-                    stroke="#ff4757" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round" />
-              <polygon class="arrow-head" points="156,8 141,18 153,26" fill="#ff4757" />
-            </svg>
-          </div>
-        </div>
-
-        <!-- Credentials hub -->
-        <div class="hero-right-column">
-          <div class="glass-card credentials-card scroll-in-out kinetic-group">
-            <div class="card-header-flex kinetic-line">
-              <div class="cred-header-left">
-                <h3 class="card-subtitle">Credentials &amp; experience</h3>
-                <span class="cred-sub-caption">Engineering • Cloud • Academics</span>
-              </div>
-              <span class="gate-highlight-badge">
-                <span class="pulse-dot"></span>GATE '26
-              </span>
-            </div>
-
-            <div class="cred-tab-nav kinetic-line">
-              <button class="cred-tab-btn active" data-filter="all">All (5)</button>
-              <button class="cred-tab-btn" data-filter="experience">💼 Work (2)</button>
-              <button class="cred-tab-btn" data-filter="education">🎓 Education (2)</button>
-              <button class="cred-tab-btn" data-filter="achievements">🏆 GATE '26</button>
-            </div>
-
-            <div class="cred-feed-list">
-              <div class="cred-item-card kinetic-line" data-category="experience">
-                <div class="cred-item-top">
-                  <div class="cred-item-icon-box exp-icon">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                    </svg>
-                  </div>
-                  <div class="cred-item-meta">
-                    <div class="cred-title-row">
-                      <a href="https://www.crontel.com/" target="_blank" rel="noopener noreferrer" class="cred-link-title">
-                        Crontel Technologies
-                        <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" aria-hidden="true">
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </a>
-                      <span class="cred-badge-pill lime">2 Yrs Exp</span>
-                    </div>
-                    <span class="cred-role">App Developer &amp; AWS Architecture</span>
-                    <span class="cred-time-loc">Internship • Cloud &amp; Mobile Infrastructure</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="cred-item-card kinetic-line" data-category="experience">
-                <div class="cred-item-top">
-                  <div class="cred-item-icon-box exp-icon">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                      <path d="M2 17l10 5 10-5"></path>
-                      <path d="M2 12l10 5 10-5"></path>
-                    </svg>
-                  </div>
-                  <div class="cred-item-meta">
-                    <div class="cred-title-row">
-                      <a href="https://www.smartclassconnect.com/" target="_blank" rel="noopener noreferrer" class="cred-link-title">
-                        Smart Class Connect
-                        <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" aria-hidden="true">
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </a>
-                      <span class="cred-badge-pill sky">Frontend</span>
-                    </div>
-                    <span class="cred-role">UI/UX Designer &amp; Frontend Developer</span>
-                    <span class="cred-time-loc">Interactive Design &amp; Web Platform</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="cred-item-card kinetic-line gate-card-accent" data-category="achievements">
-                <div class="cred-item-top">
-                  <div class="cred-item-icon-box gate-icon">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                    </svg>
-                  </div>
-                  <div class="cred-item-meta">
-                    <div class="cred-title-row">
-                      <span class="cred-name-bold">GATE CS 2026 Qualified</span>
-                      <span class="cred-score-pill">Score: 278</span>
-                    </div>
-                    <span class="cred-role">Graduate Aptitude Test in Engineering – Computer Science</span>
-                    <p class="cred-desc-snippet">Qualified Feb 8, 2026 • Score 278 • Strong proficiency in core CS</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="cred-item-card kinetic-line" data-category="education">
-                <div class="cred-item-top">
-                  <div class="cred-item-icon-box edu-icon">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                      <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                    </svg>
-                  </div>
-                  <div class="cred-item-meta">
-                    <div class="cred-title-row">
-                      <span class="cred-name-bold">Jalpaiguri Govt. Engg. College</span>
-                      <span class="cred-badge-pill purple">2023 – 2027</span>
-                    </div>
-                    <span class="cred-role">Bachelor of Technology – Computer Science &amp; Engineering</span>
-                    <span class="cred-time-loc">Jalpaiguri, West Bengal, India • Expected 2027</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="cred-item-card kinetic-line" data-category="education">
-                <div class="cred-item-top">
-                  <div class="cred-item-icon-box edu-icon">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                    </svg>
-                  </div>
-                  <div class="cred-item-meta">
-                    <div class="cred-title-row">
-                      <span class="cred-name-bold">Bongaon High School</span>
-                      <span class="cred-badge-pill amber">2020 — 2022</span>
-                    </div>
-                    <span class="cred-role">Higher Secondary (WBCHSE): 80% — Secondary (WBBSE): 85%</span>
-                    <span class="cred-time-loc">Bongaon, West Bengal, India</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <a href="#about" class="scroll-hint" aria-label="Scroll to about">
-        <span class="scroll-hint-track"><span class="scroll-hint-thumb"></span></span>
-        <span class="scroll-hint-text">Scroll</span>
-      </a>
-    </section>
-
-    <!-- SECTION 2: ABOUT -->
-    <section class="section about-section" id="about">
-      <div class="section-container">
-        <h2 class="section-title kinetic-title scroll-in-out">Who am I<span class="title-dot">.</span></h2>
-
-        <div class="about-grid">
-          <div class="polaroid-card polaroid-left scroll-in-out stagger-2">
-            <div class="polaroid-img-box">
-              <img src="assets/frames/ezgif-frame-008.jpg" alt="Atanu Biswas" loading="lazy" />
-            </div>
-          </div>
-
-          <div class="glass-card bio-card scroll-in-out kinetic-group">
-            <p class="bio-para kinetic-line">
-              I am <strong>Atanu Biswas</strong>, a multi-faceted software engineer specialized in <strong>Android
-                Development</strong>, <strong>AWS Cloud Infrastructure</strong>, <strong>Python Backend
-                Architectures</strong>, and <strong>PostgreSQL Database Engineering</strong>.
-            </p>
-            <p class="bio-para kinetic-line">
-              Driven by computer science fundamentals, I actively practice <strong>Data Structures &amp; Algorithms in
-                C++</strong> and train intelligent <strong>AI &amp; Machine Learning</strong> models that solve high-impact
-              problems.
-            </p>
-            <p class="bio-para kinetic-line">
-              I bridge theoretical computer science with enterprise engineering: designing scalable cloud systems on
-              AWS, writing zero-latency algorithms, and crafting polished native mobile experiences.
-            </p>
-
-            <div class="bio-action kinetic-line">
-              <a href="#projects" class="btn-lime magnetic">
-                Explore my projects
-              </a>
-              <a href="about.html" class="btn-ghost next-link">More about me <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-            </div>
-          </div>
-
-          <div class="polaroid-card polaroid-right scroll-in-out stagger-4">
-            <div class="polaroid-img-box">
-              <img src="assets/frames/ezgif-frame-028.jpg" alt="Atanu Biswas" loading="lazy" />
-            </div>
-          </div>
-        </div>
-
-        <!-- What I do: three pillars -->
-        <div class="pillar-grid scroll-in-out-trigger kinetic-group">
-          <a href="skills.html" class="glass-card pillar-card kinetic-line tilt" style="--accent: #3DDC84;">
-            <span class="pillar-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></span>
-            <span class="pillar-title">Native Android</span>
-            <span class="pillar-text">Kotlin and Jetpack Compose apps with Room, coroutines and ML Kit. Three have release builds people use.</span>
-            <span class="pillar-more">Skills in detail <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-          </a>
-          <a href="skills.html" class="glass-card pillar-card kinetic-line tilt" style="--accent: #FF9900;">
-            <span class="pillar-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 8a4.5 4.5 0 0 1 .5 9H7z"/><path d="M12 12v9M9 18l3 3 3-3"/></svg></span>
-            <span class="pillar-title">Cloud and data</span>
-            <span class="pillar-text">AWS Lambda, RDS PostgreSQL, S3 and IAM designed at Crontel Technologies to serve real apps.</span>
-            <span class="pillar-more">How my apps are wired <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-          </a>
-          <a href="experience.html" class="glass-card pillar-card kinetic-line tilt" style="--accent: #d4ff32;">
-            <span class="pillar-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 10 4l4 10 2-5 4 11"/></svg></span>
-            <span class="pillar-title">Algorithms and ML</span>
-            <span class="pillar-text">Daily C++ practice, a GATE CS 2026 qualification, and PyTorch models used inside products.</span>
-            <span class="pillar-more">The journey so far <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-          </a>
-        </div>
-
-        <div class="glass-card now-snap scroll-in-out" id="now-snap" aria-live="polite"></div>
-
-        <!-- Stats strip -->
-        <div class="stats-strip scroll-in-out-trigger kinetic-group">
-          <div class="stat-tile kinetic-line">
-            <span class="stat-value"><span class="count-up" data-target="2" data-suffix="+">0</span></span>
-            <span class="stat-caption">Years building apps &amp; cloud</span>
-          </div>
-          <div class="stat-tile kinetic-line stat-tile-coral">
-            <span class="stat-value"><span class="count-up" data-target="278">0</span></span>
-            <span class="stat-caption">GATE CS 2026 score</span>
-          </div>
-          <div class="stat-tile kinetic-line">
-            <span class="stat-value"><span class="count-up" data-target="57" data-gh="repos">0</span></span>
-            <span class="stat-caption">Public GitHub repositories</span>
-          </div>
-          <div class="stat-tile kinetic-line">
-            <span class="stat-value"><span class="count-up" data-target="6">0</span></span>
-            <span class="stat-caption">Core engineering domains</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: SKILLS -->
-    <section class="section skills-section" id="skills">
-      <div class="section-container">
-        <h2 class="section-title kinetic-title scroll-in-out">What I work with<span class="title-dot">.</span></h2>
-
-        <div class="skills-main-layout">
-          <div class="skills-card-grid scroll-in-out-trigger kinetic-group">
-
-            <a href="skills.html" class="skill-tile kinetic-line">
-              <div class="tech-icon-box">
-                <svg viewBox="0 0 32 32" width="32" height="32" fill="#3DDC84" aria-hidden="true">
-                  <path
-                    d="M8.2 9.5l-1.9-3.3c-.2-.3-.1-.7.2-.9.3-.2.7-.1.9.2l2 3.4c2-1 4.3-1.5 6.6-1.5s4.6.5 6.6 1.5l2-3.4c.2-.3.6-.4.9-.2.3.2.4.6.2.9l-1.9 3.3c3.6 2.2 6.1 5.9 6.6 10.2H2.6C3.1 15.4 5.6 11.7 8.2 9.5zM11.5 16c.8 0 1.5-.7 1.5-1.5S12.3 13 11.5 13 10 13.7 10 14.5s.7 1.5 1.5 1.5zm9 0c.8 0 1.5-.7 1.5-1.5S21.3 13 20.5 13s-1.5.7-1.5 1.5.7 1.5 1.5 1.5z" />
-                </svg>
-              </div>
-              <span class="skill-name">Android (Kotlin)</span>
-              <span class="skill-sub">Jetpack Compose, Room, Coroutines</span>
-              <span class="skill-bar" aria-label="Confidence 92 out of 100"><i style="--w:92%"></i></span>
-              <span class="skill-lvl">92</span>
-            </a>
-
-            <a href="skills.html" class="skill-tile kinetic-line">
-              <div class="tech-icon-box">
-                <svg viewBox="0 0 32 32" width="32" height="32" fill="#FF9900" aria-hidden="true">
-                  <path
-                    d="M16 4C9.4 4 4 9.4 4 16s5.4 12 12 12 12-5.4 12-12S22.6 4 16 4zm7 16.5c-.2.3-.5.4-.8.4-.2 0-.3 0-.5-.1-4-2.5-9-1.9-9.2-1.9-.4 0-.8-.3-.8-.7 0-.4.3-.8.7-.8.4 0 5.8-.7 10.2 2 .4.2.5.6.4 1.1zm1.3-3.4c-.3.4-.8.5-1.2.3-3.3-2-8.3-2.6-12.2-1.4-.5.1-1-.1-1.1-.6-.1-.5.1-1 .6-1.1 4.4-1.3 10-.7 13.6 1.5.4.3.5.8.3 1.3zm.1-3.6C20.5 11 14 10.8 10.2 12c-.6.2-1.2-.1-1.4-.7-.2-.6.1-1.2.7-1.4 4.4-1.3 11.6-1.1 16.1 1.6.5.3.7 1 .4 1.5-.3.6-.9.7-1.6.5z" />
-                </svg>
-              </div>
-              <span class="skill-name">AWS Cloud</span>
-              <span class="skill-sub">Lambda, RDS, S3, IAM</span>
-              <span class="skill-bar" aria-label="Confidence 82 out of 100"><i style="--w:82%"></i></span>
-              <span class="skill-lvl">82</span>
-            </a>
-
-            <a href="skills.html" class="skill-tile kinetic-line">
-              <div class="tech-icon-box">
-                <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-                  <path fill="#3776AB"
-                    d="M15.9 3c-4.4 0-4.1 1.9-4.1 1.9l.1 2h4.2v.6H9.9C7 7.5 7 10.1 7 10.1v3.2c0 2.9 2.5 2.8 2.5 2.8h1.5v-2.1c0-2.4 2.1-2.4 2.1-2.4h4.1c1.9 0 1.9-1.8 1.9-1.8V5.6c0-2.6-3.2-2.6-3.2-2.6zm-1.3 1.3c.4 0 .7.3.7.7s-.3.7-.7.7-.7-.3-.7-.7.3-.7.7-.7z" />
-                  <path fill="#FFD43B"
-                    d="M16.1 29c4.4 0 4.1-1.9 4.1-1.9l-.1-2h-4.2v-.6h6.2c2.9 0 2.9-2.6 2.9-2.6v-3.2c0-2.9-2.5-2.8-2.5-2.8h-1.5v2.1c0 2.4-2.1 2.4-2.1 2.4h-4.1c-1.9 0-1.9 1.8-1.9 1.8v4.2c0 2.6 3.2 2.6 3.2 2.6zm1.3-1.3c-.4 0-.7-.3-.7-.7s.3-.7.7-.7.7.3.7.7-.3.7-.7.7z" />
-                </svg>
-              </div>
-              <span class="skill-name">Python</span>
-              <span class="skill-sub">FastAPI, automation, tooling</span>
-              <span class="skill-bar" aria-label="Confidence 78 out of 100"><i style="--w:78%"></i></span>
-              <span class="skill-lvl">78</span>
-            </a>
-
-            <a href="skills.html" class="skill-tile kinetic-line">
-              <div class="tech-icon-box">
-                <svg viewBox="0 0 32 32" width="32" height="32" fill="#336791" aria-hidden="true">
-                  <path
-                    d="M16 2.5C8.5 2.5 2.5 8.5 2.5 16S8.5 29.5 16 29.5 29.5 23.5 29.5 16 23.5 2.5 16 2.5zm0 4.2c3.5 0 6.4 2.2 7.5 5.3-1.6-.7-3.4-.8-5.3-.3-2.6.7-4.5 2.7-4.9 5.3-.2 1.3.1 2.6.7 3.7-2.7-1.3-4.6-4-4.6-7.2 0-3.7 3-6.8 6.6-6.8zm5.7 17.5c-1.7 1.1-3.6 1.7-5.7 1.7-4.6 0-8.5-3-9.8-7.2 1.6 1 3.5 1.5 5.5 1.3 3.1-.4 5.7-2.6 6.5-5.6.3-1.1.3-2.3 0-3.3 2.1 2.5 3.5 5.8 3.5 9.5 0 1.3-.2 2.5-.7 3.6z" />
-                </svg>
-              </div>
-              <span class="skill-name">PostgreSQL</span>
-              <span class="skill-sub">Schema design, pooling, backups</span>
-              <span class="skill-bar" aria-label="Confidence 84 out of 100"><i style="--w:84%"></i></span>
-              <span class="skill-lvl">84</span>
-            </a>
-
-            <a href="skills.html" class="skill-tile kinetic-line">
-              <div class="tech-icon-box">
-                <svg viewBox="0 0 32 32" width="32" height="32" fill="#00599C" aria-hidden="true">
-                  <path
-                    d="M16 3L3 10.5v11L16 29l13-7.5v-11L16 3zm-2.8 18.2c-3.1 0-5.4-2.2-5.4-5.2s2.3-5.2 5.4-5.2c1.7 0 3 .6 3.9 1.7l-1.5 1.3c-.6-.7-1.4-1.1-2.4-1.1-1.9 0-3.2 1.4-3.2 3.3s1.3 3.3 3.2 3.3c1 0 1.8-.4 2.4-1.1l1.5 1.3c-.9 1.1-2.2 1.7-3.9 1.7zm8.4-4.2h1.6v1.9h-1.6v1.6h-1.9v-1.6h-1.6V17h1.6v-1.6h1.9v1.6zm5 0h1.6v1.9h-1.6v1.6h-1.9v-1.6h-1.6V17h1.6v-1.6h1.9v1.6z" />
-                </svg>
-              </div>
-              <span class="skill-name">C++ (DSA)</span>
-              <span class="skill-sub">Algorithms, data structures</span>
-              <span class="skill-bar" aria-label="Confidence 88 out of 100"><i style="--w:88%"></i></span>
-              <span class="skill-lvl">88</span>
-            </a>
-
-            <a href="skills.html" class="skill-tile kinetic-line">
-              <div class="tech-icon-box">
-                <svg viewBox="0 0 32 32" width="32" height="32" fill="#FF6F61" aria-hidden="true">
-                  <path
-                    d="M16 2a5 5 0 0 0-4.9 4H9a3 3 0 0 0-3 3v2.1A5 5 0 0 0 2 16a5 5 0 0 0 4 4.9V23a3 3 0 0 0 3 3h2.1A5 5 0 0 0 16 30a5 5 0 0 0 4.9-4H23a3 3 0 0 0 3-3v-2.1A5 5 0 0 0 30 16a5 5 0 0 0-4-4.9V9a3 3 0 0 0-3-3h-2.1A5 5 0 0 0 16 2zm0 4a3 3 0 0 1 3 3v.1a3 3 0 0 1-6 0V9a3 3 0 0 1 3-3zm-7 5h14a1 1 0 0 1 1 1v2.1a5 5 0 0 0-3 2.9H11a5 5 0 0 0-3-2.9V12a1 1 0 0 1 1-1zm7 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-7 4h14a1 1 0 0 1 1 1v2.1a3 3 0 0 1-3 3h-2.1a5 5 0 0 0-5.8 0H11a3 3 0 0 1-3-3V20a1 1 0 0 1 1-1z" />
-                </svg>
-              </div>
-              <span class="skill-name">AI / ML</span>
-              <span class="skill-sub">PyTorch, TensorFlow, ML Kit</span>
-              <span class="skill-bar" aria-label="Confidence 70 out of 100"><i style="--w:70%"></i></span>
-              <span class="skill-lvl">70</span>
-            </a>
-
-          </div>
-
-          <div class="glass-card experience-stat-card scroll-in-out stagger-4">
-            <div class="stat-number">6</div>
-            <div class="stat-label">
-              <span>Core</span>
-              <strong>Disciplines</strong>
-              <span>Mastered</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tech marquee -->
-        <div class="marquee-wrap scroll-in-out stagger-5" aria-label="Tools and technologies">
-          <div class="marquee" data-direction="left">
-            <div class="marquee-track">
-              <span class="badge-item">Docker</span><span class="badge-item">FastAPI</span><span class="badge-item">Kubernetes</span><span class="badge-item">PyTorch</span><span class="badge-item">TensorFlow</span><span class="badge-item">Scikit-Learn</span><span class="badge-item">Room DB</span><span class="badge-item">Jetpack Compose</span><span class="badge-item">Linux</span><span class="badge-item">Git / GitHub</span>
-              <span class="badge-item">Docker</span><span class="badge-item">FastAPI</span><span class="badge-item">Kubernetes</span><span class="badge-item">PyTorch</span><span class="badge-item">TensorFlow</span><span class="badge-item">Scikit-Learn</span><span class="badge-item">Room DB</span><span class="badge-item">Jetpack Compose</span><span class="badge-item">Linux</span><span class="badge-item">Git / GitHub</span>
-            </div>
-          </div>
-          <div class="marquee" data-direction="right">
-            <div class="marquee-track">
-              <span class="badge-item">Firebase</span><span class="badge-item">Material 3</span><span class="badge-item">yt-dlp</span><span class="badge-item">Coroutines</span><span class="badge-item">ML Kit</span><span class="badge-item">AWS Lambda</span><span class="badge-item">Amazon RDS</span><span class="badge-item">S3</span><span class="badge-item">IAM</span><span class="badge-item">Vanilla JS</span>
-              <span class="badge-item">Firebase</span><span class="badge-item">Material 3</span><span class="badge-item">yt-dlp</span><span class="badge-item">Coroutines</span><span class="badge-item">ML Kit</span><span class="badge-item">AWS Lambda</span><span class="badge-item">Amazon RDS</span><span class="badge-item">S3</span><span class="badge-item">IAM</span><span class="badge-item">Vanilla JS</span>
-            </div>
-          </div>
-        </div>
-        <div class="section-more scroll-in-out">
-          <a href="skills.html" class="btn-ghost next-link">Full skill breakdown <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: EXPERIENCE TIMELINE -->
-    <section class="section experience-section" id="experience">
-      <div class="section-container">
-        <h2 class="section-title kinetic-title scroll-in-out">Where I've been<span class="title-dot">.</span></h2>
-
-        <div class="timeline">
-          <div class="timeline-line" aria-hidden="true"><span class="timeline-fill"></span></div>
-
-          <article class="timeline-item scroll-in-out" data-side="left">
-            <span class="timeline-node timeline-node-exp"></span>
-            <div class="glass-card timeline-card">
-              <span class="timeline-when">Internship · 2 years</span>
-              <h3 class="timeline-title">
-                <a href="https://www.crontel.com/" target="_blank" rel="noopener noreferrer">Crontel Technologies</a>
-              </h3>
-              <p class="timeline-role">App Developer &amp; AWS Architecture</p>
-              <p class="timeline-desc">Built native Android features and designed the cloud infrastructure behind them — Lambda services, RDS PostgreSQL, S3 storage and IAM policies.</p>
-              <div class="timeline-tags"><span>Kotlin</span><span>AWS</span><span>PostgreSQL</span></div>
-            </div>
-          </article>
-
-          <article class="timeline-item scroll-in-out" data-side="right">
-            <span class="timeline-node timeline-node-exp"></span>
-            <div class="glass-card timeline-card">
-              <span class="timeline-when">Internship</span>
-              <h3 class="timeline-title">
-                <a href="https://www.smartclassconnect.com/" target="_blank" rel="noopener noreferrer">Smart Class Connect</a>
-              </h3>
-              <p class="timeline-role">UI/UX Designer &amp; Frontend Developer</p>
-              <p class="timeline-desc">Designed and shipped the interactive web platform — layouts, motion and the front-end that students and teachers use every day.</p>
-              <div class="timeline-tags"><span>UI/UX</span><span>Frontend</span><span>JavaScript</span></div>
-            </div>
-          </article>
-
-          <article class="timeline-item scroll-in-out" data-side="left">
-            <span class="timeline-node timeline-node-gate"></span>
-            <div class="glass-card timeline-card timeline-card-gate">
-              <span class="timeline-when">February 2026</span>
-              <h3 class="timeline-title">GATE CS 2026 — Qualified</h3>
-              <p class="timeline-role">Score 278 · Graduate Aptitude Test in Engineering, Computer Science</p>
-              <p class="timeline-desc">National-level exam covering algorithms, OS, networks, databases, compilers and discrete mathematics.</p>
-            </div>
-          </article>
-
-          <article class="timeline-item scroll-in-out" data-side="right">
-            <span class="timeline-node timeline-node-edu"></span>
-            <div class="glass-card timeline-card">
-              <span class="timeline-when">2023 — 2027</span>
-              <h3 class="timeline-title">Jalpaiguri Government Engineering College</h3>
-              <p class="timeline-role">B.Tech, Computer Science &amp; Engineering</p>
-              <p class="timeline-desc">Jalpaiguri, West Bengal. Expected graduation 2027.</p>
-            </div>
-          </article>
-
-          <article class="timeline-item scroll-in-out" data-side="left">
-            <span class="timeline-node timeline-node-edu"></span>
-            <div class="glass-card timeline-card">
-              <span class="timeline-when">2020 — 2022</span>
-              <h3 class="timeline-title">Bongaon High School</h3>
-              <p class="timeline-role">Higher Secondary (WBCHSE) 80% · Secondary (WBBSE) 85%</p>
-              <p class="timeline-desc">Bongaon, West Bengal.</p>
-            </div>
-          </article>
-        </div>
-        <div class="section-more scroll-in-out">
-          <a href="experience.html" class="btn-ghost next-link">Read the full journey <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: PROJECTS -->
-    <section class="section projects-section" id="projects">
-      <div class="section-container">
-        <div class="section-heading-row">
-          <h2 class="section-title kinetic-title scroll-in-out">Things I've built<span class="title-dot">.</span></h2>
-          <div class="project-filter scroll-in-out stagger-2" aria-label="Filter projects">
-            <button class="filter-btn active" data-filter="all" type="button">All</button>
-            <button class="filter-btn" data-filter="android" type="button">Android</button>
-            <button class="filter-btn" data-filter="web" type="button">Web</button>
-            <button class="filter-btn" data-filter="python" type="button">Python</button>
-          </div>
-        </div>
-
-        <div class="projects-grid scroll-in-out-trigger kinetic-group">
-
-          <article class="glass-card project-card kinetic-line tilt" data-slug="netpulse" data-category="android" style="--lang: #7F52FF;">
-            <a class="project-preview" href="https://github.com/atanucsejgec/NetPluse" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img class="preview-cover" src="assets/covers/netpulse.svg" alt="" loading="lazy" width="640" height="400">
-              <div class="project-tag">Android</div>
-            </a>
-            <div class="project-details">
-              <h3 class="project-name">NetPulse</h3>
-              <p class="project-desc">Network diagnostics for Android: live cell-tower details, signal history, speed analysis and 4G/5G band tuning for Jio, Airtel and Vi users.</p>
-              <div class="project-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Telephony API</span></div>
-              <div class="project-links">
-                <a href="https://github.com/atanucsejgec/NetPluse" target="_blank" rel="noopener noreferrer" class="project-link"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Code</a>
-                <a href="https://drive.google.com/file/d/17m_9x7JinKp1uFVeT750XAtcRB0cc3L4/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="project-link project-link-live"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg> Download APK</a>
-                <button type="button" class="project-link project-link-details" data-project="netpulse"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> Details</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="glass-card project-card kinetic-line tilt" data-slug="yt-downloader" data-category="android" style="--lang: #7F52FF;">
-            <a class="project-preview" href="https://github.com/atanucsejgec/Youtube_Video_Downloader_Best_Quality" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img class="preview-cover" src="assets/covers/yt-downloader.svg" alt="" loading="lazy" width="640" height="400">
-              <div class="project-tag">Android</div>
-            </a>
-            <div class="project-details">
-              <h3 class="project-name">YouTube Downloader</h3>
-              <p class="project-desc">A Jetpack Compose front end over yt-dlp: playlist selection, smart queue, background downloads with notifications, MP3 and M4A audio modes.</p>
-              <div class="project-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>yt-dlp</span></div>
-              <div class="project-links">
-                <a href="https://github.com/atanucsejgec/Youtube_Video_Downloader_Best_Quality" target="_blank" rel="noopener noreferrer" class="project-link"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Code</a>
-                <a href="https://drive.google.com/file/d/13HQLQyJaN9MdxW8BPM3dLOZNOvq-98J3/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="project-link project-link-live"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg> Download APK</a>
-                <button type="button" class="project-link project-link-details" data-project="yt-downloader"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> Details</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="glass-card project-card kinetic-line tilt" data-slug="voicestock" data-category="android" style="--lang: #7F52FF;">
-            <a class="project-preview" href="https://github.com/atanucsejgec/Voice-_To_Text_Ai_App" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img class="preview-cover" src="assets/covers/voicestock.svg" alt="" loading="lazy" width="640" height="400">
-              <div class="project-tag">Android</div>
-            </a>
-            <div class="project-details">
-              <h3 class="project-name">VoiceStock</h3>
-              <p class="project-desc">Voice-driven product entry. Speech is turned into structured product data with the NVIDIA NIM API, stored in Room and synced to a Supabase table. MVVM, Hilt, Retrofit, StateFlow.</p>
-              <div class="project-tags"><span>Kotlin</span><span>Compose</span><span>Room</span></div>
-              <div class="project-links">
-                <a href="https://github.com/atanucsejgec/Voice-_To_Text_Ai_App" target="_blank" rel="noopener noreferrer" class="project-link"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Code</a>
-                
-                <button type="button" class="project-link project-link-details" data-project="voicestock"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> Details</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="glass-card project-card kinetic-line tilt" data-slug="repo-organizer" data-category="web" style="--lang: #f7df1e;">
-            <a class="project-preview" href="repositories.html" tabindex="-1" aria-hidden="true">
-              <img class="preview-cover" src="assets/covers/repo-organizer.svg" alt="" loading="lazy" width="640" height="400">
-              <div class="project-tag">Web</div>
-            </a>
-            <div class="project-details">
-              <h3 class="project-name">GitHub Repository Organizer</h3>
-              <p class="project-desc">Fetches any user&#x27;s repositories and files them into language folders with a VS Code-style tree explorer, instant search, PAT support for private repos and live stats. Pure HTML, CSS and JavaScript.</p>
-              <div class="project-tags"><span>JavaScript</span><span>GitHub REST API</span><span>Hash router</span></div>
-              <div class="project-links">
-                <a href="https://github.com/atanucsejgec/GitHub_Repository_Organizer" target="_blank" rel="noopener noreferrer" class="project-link"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Code</a>
-                <a href="repositories.html" class="project-link project-link-live"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg> Case page</a>
-                <button type="button" class="project-link project-link-details" data-project="repo-organizer"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> Details</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="glass-card project-card kinetic-line tilt" data-slug="telegram-drive" data-category="web" style="--lang: #f7df1e;">
-            <a class="project-preview" href="https://github.com/atanucsejgec/Telegram.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img class="preview-cover" src="assets/covers/telegram-drive.svg" alt="" loading="lazy" width="640" height="400">
-              <div class="project-tag">Web</div>
-            </a>
-            <div class="project-details">
-              <h3 class="project-name">Telegram Drive</h3>
-              <p class="project-desc">A Drive-style web app that talks to Telegram data centres directly over MTProto WebSockets through GramJS. Folders, search, uploads and session data stay in the browser. No third-party server.</p>
-              <div class="project-tags"><span>JavaScript</span><span>GramJS</span><span>Vite</span></div>
-              <div class="project-links">
-                <a href="https://github.com/atanucsejgec/Telegram.com" target="_blank" rel="noopener noreferrer" class="project-link"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Code</a>
-                <a href="https://atanucsejgec.github.io/Telegram.com/" target="_blank" rel="noopener noreferrer" class="project-link project-link-live"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg> Open the app</a>
-                <button type="button" class="project-link project-link-details" data-project="telegram-drive"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> Details</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="glass-card project-card kinetic-line tilt" data-slug="local-share" data-category="android" style="--lang: #7F52FF;">
-            <a class="project-preview" href="https://github.com/atanucsejgec/File_Server" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img class="preview-cover" src="assets/covers/local-share.svg" alt="" loading="lazy" width="640" height="400">
-              <div class="project-tag">Android</div>
-            </a>
-            <div class="project-details">
-              <h3 class="project-name">Local Share</h3>
-              <p class="project-desc">An Android app that serves your files to any browser on the same network. Browse, stream and transfer without cables. NanoHTTPD engine with a Compose control panel.</p>
-              <div class="project-tags"><span>Kotlin</span><span>NanoHTTPD</span><span>Jetpack Compose</span></div>
-              <div class="project-links">
-                <a href="https://github.com/atanucsejgec/File_Server" target="_blank" rel="noopener noreferrer" class="project-link"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Code</a>
-                <a href="https://drive.google.com/file/d/1Pcy3T98kIuYMelswqC-w-M6W7IuWy4-y/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="project-link project-link-live"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg> Download APK</a>
-                <button type="button" class="project-link project-link-details" data-project="local-share"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> Details</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="glass-card project-card kinetic-line tilt" data-slug="notisync" data-category="android" style="--lang: #7F52FF;">
-            <a class="project-preview" href="https://github.com/atanucsejgec/NotiSync_Sender" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img class="preview-cover" src="assets/covers/notisync.svg" alt="" loading="lazy" width="640" height="400">
-              <div class="project-tag">Android</div>
-            </a>
-            <div class="project-details">
-              <h3 class="project-name">NotiSync</h3>
-              <p class="project-desc">Two-app system. The Sender captures notifications, call logs and location into Firebase; the Receiver mirrors them on a second device in real time.</p>
-              <div class="project-tags"><span>Kotlin</span><span>Firebase</span><span>Foreground services</span></div>
-              <div class="project-links">
-                <a href="https://github.com/atanucsejgec/NotiSync_Sender" target="_blank" rel="noopener noreferrer" class="project-link"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Code</a>
-                <a href="https://github.com/atanucsejgec/NotiSync_Reciver" target="_blank" rel="noopener noreferrer" class="project-link project-link-live"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg> Receiver repo</a>
-                <button type="button" class="project-link project-link-details" data-project="notisync"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> Details</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="glass-card project-card kinetic-line tilt" data-slug="markdown-printable" data-category="web" style="--lang: #f7df1e;">
-            <a class="project-preview" href="https://github.com/atanucsejgec/Markdown_to_Printable" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img class="preview-cover" src="assets/covers/markdown-printable.svg" alt="" loading="lazy" width="640" height="400">
-              <div class="project-tag">Web</div>
-            </a>
-            <div class="project-details">
-              <h3 class="project-name">Markdown to Printable</h3>
-              <p class="project-desc">Converts Markdown into paginated, print-ready documents entirely in the browser. Themes, page sizes and code highlighting with no server round trip.</p>
-              <div class="project-tags"><span>JavaScript</span><span>Print CSS</span></div>
-              <div class="project-links">
-                <a href="https://github.com/atanucsejgec/Markdown_to_Printable" target="_blank" rel="noopener noreferrer" class="project-link"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Code</a>
-                <a href="https://atanucsejgec.github.io/Markdown_to_Printable/" target="_blank" rel="noopener noreferrer" class="project-link project-link-live"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg> Open the app</a>
-                <button type="button" class="project-link project-link-details" data-project="markdown-printable"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> Details</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="glass-card project-card kinetic-line tilt" data-slug="autopilot" data-category="python" style="--lang: #3776AB;">
-            <a class="project-preview" href="https://github.com/atanucsejgec/Automation_Bot" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img class="preview-cover" src="assets/covers/autopilot.svg" alt="" loading="lazy" width="640" height="400">
-              <div class="project-tag">Python</div>
-            </a>
-            <div class="project-details">
-              <h3 class="project-name">AutoPilot</h3>
-              <p class="project-desc">Desktop automation suite for Windows. Records mouse and keyboard actions, then replays them with precise timing across any application. OpenCV, PyAutoGUI and pynput.</p>
-              <div class="project-tags"><span>Python</span><span>OpenCV</span><span>PyAutoGUI</span></div>
-              <div class="project-links">
-                <a href="https://github.com/atanucsejgec/Automation_Bot" target="_blank" rel="noopener noreferrer" class="project-link"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Code</a>
-                
-                <button type="button" class="project-link project-link-details" data-project="autopilot"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> Details</button>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        <p class="projects-empty" hidden>Nothing in this category yet.</p>
-
-        <!-- Repository Organizer spotlight (live) -->
-        <div class="glass-card repo-spotlight scroll-in-out" id="repo-spotlight">
-          <div class="repo-spotlight-copy">
-            <span class="repo-live-pill"><i></i>Live from the GitHub API</span>
-            <h3 class="repo-spotlight-title">All <span class="count-up" data-target="57" data-gh="repos">57</span> repositories, filed like a file manager.</h3>
-            <p class="repo-spotlight-text">I built GitHub Repository Organizer to sort any account into language folders with a VS Code-style file tree. These folders are my account, counted right now.</p>
-            <div class="repo-spotlight-actions">
-              <a href="repositories.html" class="btn-lime magnetic">Open the explorer</a>
-              <a href="https://github.com/atanucsejgec/GitHub_Repository_Organizer" target="_blank" rel="noopener noreferrer" class="btn-ghost">Source <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
-            </div>
-          </div>
-          <div class="repo-folders" id="repo-folders" aria-label="Repositories by language folder">
-            <a href="repositories.html" class="repo-folder" style="--c:#A97BFF"><span class="repo-folder-icon"></span><span class="repo-folder-name">Android &amp; Kotlin</span><span class="repo-folder-count">19</span></a>
-            <a href="repositories.html" class="repo-folder" style="--c:#f7df1e"><span class="repo-folder-icon"></span><span class="repo-folder-name">Web</span><span class="repo-folder-count">26</span></a>
-            <a href="repositories.html" class="repo-folder" style="--c:#3776AB"><span class="repo-folder-icon"></span><span class="repo-folder-name">Python</span><span class="repo-folder-count">1</span></a>
-            <a href="repositories.html" class="repo-folder" style="--c:#8b949e"><span class="repo-folder-icon"></span><span class="repo-folder-name">README only</span><span class="repo-folder-count">11</span></a>
-          </div>
-          <div class="repo-heat" id="heatmap" aria-label="GitHub contributions in the last year"><p class="repo-heat-loading">Loading the last year of commits from GitHub…</p></div>
-        </div>
-
-        <div class="projects-more scroll-in-out">
-          <a href="projects.html" class="btn-ghost next-link">All 16 projects <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-          <a href="repositories.html" class="btn-ghost next-link">Browse repositories as folders <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-          <a href="https://github.com/atanucsejgec?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-ghost">
-            See all 57 repositories on GitHub
-            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 6: EXPLORE THE SITE -->
-    <section class="section explore-section" id="explore">
-      <div class="section-container">
-        <h2 class="section-title kinetic-title scroll-in-out">Go deeper<span class="title-dot">.</span></h2>
-        <p class="explore-lede scroll-in-out">Each page below goes further than this one can. Pick where to start.</p>
-        <div class="explore-grid scroll-in-out-trigger kinetic-group">
-          <a href="about.html" class="glass-card explore-card kinetic-line tilt" style="--accent:#ff4757">
-            <span class="explore-num">01</span>
-            <span class="explore-title">About</span>
-            <span class="explore-text">Who I am, how I work, and what I am building right now.</span>
-            <span class="explore-go"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-          </a>
-          <a href="skills.html" class="glass-card explore-card kinetic-line tilt" style="--accent:#3DDC84">
-            <span class="explore-num">02</span>
-            <span class="explore-title">Skills</span>
-            <span class="explore-text">Five domains with honest levels, and a diagram of how my apps are wired.</span>
-            <span class="explore-go"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-          </a>
-          <a href="experience.html" class="glass-card explore-card kinetic-line tilt" style="--accent:#FF9900">
-            <span class="explore-num">03</span>
-            <span class="explore-title">Experience</span>
-            <span class="explore-text">Crontel Technologies, Smart Class Connect, GATE CS 2026, and the schools before.</span>
-            <span class="explore-go"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-          </a>
-          <a href="projects.html" class="glass-card explore-card kinetic-line tilt" style="--accent:#d4ff32">
-            <span class="explore-num">04</span>
-            <span class="explore-title">Projects</span>
-            <span class="explore-text">Sixteen projects with cover art, filters, source links and builds.</span>
-            <span class="explore-go"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-          </a>
-          <a href="repositories.html" class="glass-card explore-card kinetic-line tilt" style="--accent:#7cc4ff">
-            <span class="explore-num">05</span>
-            <span class="explore-title">Repositories</span>
-            <span class="explore-text">GitHub Repository Organizer running live on all 57 repos, plus language stats.</span>
-            <span class="explore-go"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-          </a>
-          <a href="contact.html" class="glass-card explore-card kinetic-line tilt" style="--accent:#c084fc">
-            <span class="explore-num">06</span>
-            <span class="explore-title">Contact</span>
-            <span class="explore-text">Email, Telegram, LinkedIn and a form. Replies within a day.</span>
-            <span class="explore-go"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-          </a>
-          <a href="now.html" class="glass-card explore-card kinetic-line tilt" style="--accent:#f5b544">
-            <span class="explore-num">07</span>
-            <span class="explore-title">Now</span>
-            <span class="explore-text">What has my attention this month: building, learning, looking for. Plus the tools I use.</span>
-            <span class="explore-go"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-          </a>
-          <a href="resume.html" class="glass-card explore-card kinetic-line tilt" style="--accent:#ffffff">
-            <span class="explore-num">08</span>
-            <span class="explore-title">Resume</span>
-            <span class="explore-text">One page, generated from this site's data, tuned for A4. Print it or save as PDF.</span>
-            <span class="explore-go"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 7: CONTACT -->
-    <section class="section contact-section" id="contact">
-      <div class="section-container">
-        <h2 class="section-title kinetic-title scroll-in-out">Let's talk<span class="title-dot">.</span></h2>
-
-        <div class="contact-card-wrap scroll-in-out">
-          <div class="contact-quick-channels kinetic-line">
-            <a href="mailto:atanubiswas7450@gmail.com" class="role-chip contact-chip">
-              <span class="chip-dot"></span>atanubiswas7450@gmail.com
-            </a>
-            <a href="https://t.me/Atanucse" target="_blank" rel="noopener noreferrer" class="role-chip contact-chip">
-              <span class="chip-dot"></span>Telegram: @Atanucse
-            </a>
-            <a href="https://www.linkedin.com/in/atanucsejgec" target="_blank" rel="noopener noreferrer" class="role-chip contact-chip">
-              <span class="chip-dot"></span>LinkedIn: atanucsejgec
-            </a>
-            <a href="https://github.com/atanucsejgec" target="_blank" rel="noopener noreferrer" class="role-chip contact-chip">
-              <span class="chip-dot"></span>GitHub: atanucsejgec
-            </a>
-            <a href="resume.html" class="role-chip contact-chip"><span class="chip-dot"></span>Résumé (print or PDF)</a>
-            <a href="contact.html" class="role-chip contact-chip contact-chip-page">Full contact page <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-          </div>
-
-          <form class="glass-card contact-form kinetic-group" id="contact-form" novalidate>
-            <div class="form-row kinetic-line">
-              <div class="form-group">
-                <label for="name">Your name</label>
-                <input type="text" id="name" name="name" placeholder="Jane Doe" required autocomplete="name" />
-              </div>
-              <div class="form-group">
-                <label for="email">Your email</label>
-                <input type="email" id="email" name="email" placeholder="jane@example.com" required autocomplete="email" />
-              </div>
-            </div>
-
-            <div class="form-group kinetic-line">
-              <label for="subject">Subject</label>
-              <input type="text" id="subject" name="subject" placeholder="Android / AWS / AI project collaboration" required />
-            </div>
-
-            <div class="form-group kinetic-line">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="4" placeholder="Tell me about your idea or technical requirements…" required></textarea>
-            </div>
-
-            <!-- Honeypot: bots fill this, people never see it -->
-            <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-            <button type="submit" class="btn-editorial-coral btn-submit kinetic-line">
-              <span class="btn-label">Send message</span>
-              <span class="btn-spinner" aria-hidden="true"></span>
-            </button>
-
-            <p class="form-status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <dialog id="project-dialog" aria-label="Project details"></dialog>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-container">
-        <p>© 2026 Atanu Biswas. Built by hand — no frameworks, just HTML, CSS and JavaScript. <span class="footer-live-home"><span class="chip-dot"></span>Kolkata, <time class="local-time" data-tz="Asia/Kolkata">--:--</time>. <button type="button" class="footer-search" data-palette-open>Press <kbd>⌘K</kbd> to search</button></span></p>
-        <div class="footer-links">
-          <a href="https://github.com/atanucsejgec" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/atanucsejgec" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://t.me/Atanucse" target="_blank" rel="noopener noreferrer">Telegram</a>
-          <a href="mailto:atanubiswas7450@gmail.com">Email</a>
-        </div>
-      </div>
-    </footer>
-
-  </div>
-
-  <button class="back-to-top" type="button" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
-  </button>
-
-  <script src="script.js?v=20261020"></script>
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/cursor.css">
+  <script src="assets/js/cursor.js" defer></script>
   <script src="assets/js/data.js" defer></script>
-  <script src="assets/js/heatmap.js" defer></script>
+  <script src="assets/js/components.js" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/releases.js" defer></script>
+  <script src="assets/js/typing.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
   <script src="assets/js/project-dialog.js" defer></script>
-  <script src="assets/js/home-extras.js" defer></script>
   <script src="assets/js/palette.js" defer></script>
-</body>
+</head>
+<body class="home">
+  <site-header current="home"></site-header>
 
+  <main class="page">
+    <section class="h-hero" aria-label="Introduction">
+      <div class="h-tech" aria-hidden="true">
+        <canvas id="h-rain"></canvas>
+        <div class="h-code"></div>
+        <div class="h-code right"></div>
+      </div>
+      <h1 class="h-name display"><span class="visually-hidden">Atanu Biswas</span><span aria-hidden="true">Atanu</span></h1>
+      <img class="h-me" src="assets/me/hero.webp" alt="Atanu Biswas" width="871" height="1300" fetchpriority="high">
+      <div class="h-layer">
+        <a class="h-obj bot" href="?p=skill:android" data-skill="android" data-d="0.7" aria-label="Android: all repositories" style="--x:18.5%;--y:41%;--w:clamp(150px,15.5vw,255px);--r:0deg;--mx:-3%;--my:55%;--mw:128px;--i:0"><img src="assets/skill/android.webp" alt="" draggable="false"></a>
+        <a class="h-obj " href="?p=skill:kotlin" data-skill="kotlin" data-d="0.9" aria-label="Kotlin: all repositories" style="--x:7%;--y:16%;--w:clamp(84px,9vw,145px);--r:-8deg;--mx:4%;--my:30%;--mw:72px;--i:1"><img src="assets/skill/kotlin.webp" alt="" draggable="false"></a>
+        <a class="h-obj " href="?p=skill:python" data-skill="python" data-d="1.1" aria-label="Python: all repositories" style="--x:28%;--y:9%;--w:clamp(64px,6.4vw,106px);--r:8deg;--mx:5%;--my:44%;--mw:70px;--i:2"><img src="assets/skill/python.webp" alt="" draggable="false"></a>
+        <a class="h-obj desk" href="?p=skill:cpp" data-skill="cpp" data-d="0.4" aria-label="C++: all repositories" style="--x:5.5%;--y:46%;--w:clamp(76px,7.6vw,124px);--r:-10deg;--mx:0;--my:0;--mw:0;--i:3"><img src="assets/skill/cpp.webp" alt="" draggable="false"></a>
+        <a class="h-obj desk" href="?p=skill:firebase" data-skill="firebase" data-d="0.4" aria-label="Firebase: all repositories" style="--x:91.5%;--y:33%;--w:clamp(56px,5.2vw,86px);--r:10deg;--mx:0;--my:0;--mw:0;--i:4"><img src="assets/skill/firebase.webp" alt="" draggable="false"></a>
+        <a class="h-obj " href="?p=skill:aws" data-skill="aws" data-d="0.9" aria-label="Amazon Web Services: all repositories" style="--x:79%;--y:14%;--w:clamp(90px,9vw,150px);--r:8deg;--mx:77%;--my:29%;--mw:74px;--i:5"><img src="assets/skill/aws.webp" alt="" draggable="false"></a>
+        <a class="h-obj " href="?p=skill:linux" data-skill="linux" data-d="0.5" aria-label="Linux: all repositories" style="--x:65.5%;--y:40%;--w:clamp(110px,12vw,200px);--r:4deg;--mx:72%;--my:45%;--mw:104px;--i:6"><img src="assets/skill/linux.webp" alt="" draggable="false"></a>
+        <a class="h-obj " href="?p=skill:postgres" data-skill="postgres" data-d="1.1" aria-label="PostgreSQL: all repositories" style="--x:82%;--y:43%;--w:clamp(90px,9.4vw,154px);--r:-6deg;--mx:74%;--my:73%;--mw:82px;--i:7"><img src="assets/skill/postgres.webp" alt="" draggable="false"></a>
+        <a class="h-obj desk" href="?p=skill:javascript" data-skill="javascript" data-d="1.2" aria-label="JavaScript: all repositories" style="--x:63.5%;--y:10%;--w:clamp(60px,5.8vw,96px);--r:12deg;--mx:0;--my:0;--mw:0;--i:8"><img src="assets/skill/javascript.webp" alt="" draggable="false"></a>
+      </div>
+      <div class="h-copy">
+        <p>I build Android apps and small tools that fix everyday problems.</p>
+        <div class="btns"><a class="btn btn-ink" href="#work">See my work</a><a class="btn btn-ghost" href="resume.html">Résumé</a></div>
+      </div>
+      <dl class="h-facts">
+        <div><dt>Working at</dt><dd>Crontel Technologies</dd></div>
+        <div><dt>Studying</dt><dd>B.Tech CSE, JGEC 2027</dd></div>
+        <div><dt>Open to</dt><dd>Internships now, full-time from 2027</dd></div>
+      </dl>
+    </section>
+
+    <section class="h-sec" id="new">
+      <div class="wrap h-head">
+        <div><h2 class="display">Just released</h2><p>Straight from my GitHub. Download one and it runs.</p></div>
+        <div class="shelf-nav"><button type="button" aria-label="Earlier releases on the left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" aria-label="More releases on the right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+      <div class="shelf" id="shelf" tabindex="0" role="region" aria-label="Latest releases"></div>
+    </section>
+
+    <section class="apps" aria-label="Android apps">
+      <div class="apps-stage">
+        <img class="apps-me" src="assets/me/phone.webp" alt="Atanu looking at his phone" loading="lazy" width="577" height="1100">
+        <div class="phone" aria-hidden="true"><div class="scr"><img src="assets/apps/photo-sorter.webp" alt="" loading="lazy" width="500" height="1111"><img src="assets/apps/yt-downloader.webp" alt="" loading="lazy" width="500" height="1111"><img src="assets/apps/force-sleep.webp" alt="" loading="lazy" width="500" height="1111"><img src="assets/apps/bill-printer.webp" alt="" loading="lazy" width="500" height="1111"></div><img src="assets/obj/phone.webp" alt="" width="440" height="961"></div>
+        <div class="apps-text">
+          <article class="app">
+            <div class="phone app-phone"><div class="scr"><img src="assets/apps/photo-sorter.webp" alt="Photo Sorter on an Android phone" loading="lazy" width="500" height="1111"></div><img src="assets/obj/phone.webp" alt="" loading="lazy" width="440" height="961"></div>
+            <h3 class="display">Photo Sorter</h3>
+            <p>Thousands of photos and videos, put into folders by date, place, camera or event. Works offline, and every sort can be undone.</p>
+            <div class="btns"><a class="btn btn-primary" href="https://github.com/atanucsejgec/Photo-Sorter-Android/releases/latest/download/Photo-Sorter.apk">Download APK</a><button type="button" class="btn btn-ghost" data-project="photo-sorter">Details</button></div>
+          </article>
+          <article class="app">
+            <div class="phone app-phone"><div class="scr"><img src="assets/apps/yt-downloader.webp" alt="YouTube Downloader on an Android phone" loading="lazy" width="500" height="1111"></div><img src="assets/obj/phone.webp" alt="" loading="lazy" width="440" height="961"></div>
+            <h3 class="display">YouTube Downloader</h3>
+            <p>Search, pick a quality up to 4K or just the sound, and take a whole playlist at once. It keeps downloading in the background.</p>
+            <div class="btns"><a class="btn btn-primary" href="https://github.com/atanucsejgec/Youtube_Video_Downloader_Best_Quality/releases/latest/download/YT-Downloader-v1.1.0.apk">Download APK</a><button type="button" class="btn btn-ghost" data-project="yt-downloader">Details</button></div>
+          </article>
+          <article class="app">
+            <div class="phone app-phone"><div class="scr"><img src="assets/apps/force-sleep.webp" alt="Force Sleep Lock on an Android phone" loading="lazy" width="500" height="1111"></div><img src="assets/obj/phone.webp" alt="" loading="lazy" width="440" height="961"></div>
+            <h3 class="display">Force Sleep Lock</h3>
+            <p>From 11:30 at night to 4 in the morning only calls, WhatsApp, the camera and payments work. Hard to switch off on impulse, on purpose.</p>
+            <div class="btns"><a class="btn btn-primary" href="https://github.com/atanucsejgec/Force-Sleep-Lock-Android/releases/latest/download/Force-Sleep-Lock-Android.apk">Download APK</a><button type="button" class="btn btn-ghost" data-project="force-sleep">Details</button></div>
+          </article>
+          <article class="app">
+            <div class="phone app-phone"><div class="scr"><img src="assets/apps/bill-printer.webp" alt="Bill Printer on an Android phone" loading="lazy" width="500" height="1111"></div><img src="assets/obj/phone.webp" alt="" loading="lazy" width="440" height="961"></div>
+            <h3 class="display">Bill Printer</h3>
+            <p>A shop bill from your phone to a USB thermal printer: items, GST, total, print.</p>
+            <div class="btns"><a class="btn btn-primary" href="https://github.com/atanucsejgec/Bill-Printer/releases/latest/download/Bill-Printer.apk">Download APK</a><button type="button" class="btn btn-ghost" data-project="bill-printer">Details</button></div>
+          </article>
+        </div>
+        <div class="apps-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <section class="h-sec" id="work">
+      <div class="wrap">
+        <div class="h-head">
+          <div><h2 class="display">Things I made</h2><p>Most of them exist because I needed one and could not find it. Tap any of them.</p></div>
+          <a class="btn btn-ghost" href="projects.html"><span>All <span data-total></span> projects</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="work-home" id="work-home"></div>
+        <dialog id="project-dialog" aria-label="Project details"></dialog>
+      </div>
+    </section>
+
+    <section class="h-sec keys-sec" id="skills">
+      <div class="wrap">
+        <div class="h-head"><div><h2 class="display">Press a key</h2><p>See what I made with it.</p></div><a class="btn btn-ghost" href="skills.html">All skills <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="keys" id="keys" role="group" aria-label="Skills"></div>
+        <div class="key-out" id="key-out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="h-sec" id="about">
+      <div class="wrap">
+        <div class="ab">
+          <div>
+            <h2 class="display">Engineer by day, student by degree</h2>
+            <p>I am in the final year of a computer science degree at Jalpaiguri Government Engineering College, and for two years I have built Android apps and the AWS systems behind them at Crontel Technologies.</p>
+            <p>In between I make small, finished tools. I like the parts where the phone, the server and the database all have to agree.</p>
+            <div class="btns"><a class="btn btn-primary" href="about.html">More about me</a><a class="btn btn-ghost" href="resume.html">Résumé</a></div>
+          </div>
+          <div class="ab-pic"><img src="assets/me/desk.webp" alt="Atanu working on a laptop" loading="lazy" width="1387" height="900"></div>
+        </div>
+        <ol class="jr"><li><time>2024 to now</time><b>Crontel Technologies</b><span>App developer and AWS architecture, internship</span></li><li><time>Internship</time><b>Smart Class Connect</b><span>UI/UX designer and frontend developer</span></li><li><time>February 2026</time><b>GATE Computer Science</b><span>Qualified, score 278</span></li><li><time>2023 to 2027</time><b>Jalpaiguri Government Engineering College</b><span>B.Tech, Computer Science and Engineering</span></li><li><time>2020 to 2022</time><b>Bongaon High School</b><span>Higher Secondary 80%, Secondary 85%</span></li></ol>
+      </div>
+    </section>
+
+    <section class="hi" id="contact">
+      <div class="wrap">
+        <div class="hi-txt">
+          <h2 class="display">Say hello</h2>
+          <p>An internship, a project, or a bug in one of the apps. Telegram is the fastest.</p>
+          <div class="btns"><a class="btn btn-ink" href="https://t.me/Atanucse" target="_blank" rel="noopener">Message me on Telegram</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/atanucsejgec" target="_blank" rel="noopener">LinkedIn</a><a class="btn btn-ghost" href="contact.html">Write a message</a></div>
+        </div>
+        <img src="assets/me/wave.webp" alt="Atanu waving" loading="lazy" width="688" height="1000">
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+</body>
 </html>

@@ -19,15 +19,15 @@
   const KEYS = { home: 'h', about: 'a', skills: 's', experience: 'e', projects: 'p', repositories: 'r', now: 'n', resume: 'v', contact: 'c' };
   const pages = S.nav.map(n => ({ group: 'Pages', icon: ICON.page, label: n.label, hint: n.href, key: KEYS[n.key] ? 'g ' + KEYS[n.key] : '', run: () => go(n.href), words: n.label + ' ' + n.key }));
   if (onHome) {
-    ['about', 'skills', 'experience', 'projects', 'explore', 'contact'].forEach(id => {
+    ['new', 'work', 'skills', 'about', 'contact'].forEach(id => {
       pages.push({ group: 'This page', icon: ICON.page, label: 'Scroll to ' + id[0].toUpperCase() + id.slice(1), hint: '#' + id, run: () => { close(); location.hash = '#' + id; }, words: id });
     });
   }
   const projects = P.map(p => ({ group: 'Projects', icon: ICON.project, label: p.name, hint: p.tagline, run: () => go(p.page || p.repo, !p.page), words: [p.name, p.tagline, p.category, ...(p.stack || [])].join(' ') }));
   const actions = [
-    { group: 'Actions', icon: ICON.copy, label: 'Copy email address', hint: S.email, run: copyEmail, words: 'copy email address mail' },
-    { group: 'Actions', icon: ICON.mail, label: 'Write an email', hint: 'opens your mail app', run: () => go('mailto:' + S.email), words: 'email write mail contact' },
+    { group: 'Actions', icon: ICON.mail, label: 'Write a message', hint: 'contact page', run: () => go('contact.html'), words: 'email write mail contact message' },
     { group: 'Actions', icon: ICON.print, label: 'Print or save resume as PDF', hint: 'resume.html', run: () => go('resume.html?print=1'), words: 'resume cv pdf print download' },
+    { group: 'Actions', icon: ICON.page, label: 'Switch light or dark theme', hint: 'sun and moon button', run: () => { close(); window.toggleTheme(document.querySelector('[data-theme-toggle]')); }, words: 'theme dark light mode night day' },
     { group: 'Actions', icon: ICON.link, label: 'GitHub profile', hint: '@' + S.handle, run: () => go(S.github, true), words: 'github profile code repos' },
     { group: 'Actions', icon: ICON.link, label: 'LinkedIn', hint: 'in/' + S.handle, run: () => go(S.linkedin, true), words: 'linkedin hire role' },
     { group: 'Actions', icon: ICON.link, label: 'Telegram', hint: '@Atanucse', run: () => go(S.telegram, true), words: 'telegram chat message' },
@@ -56,11 +56,6 @@
     close();
     if (blank) window.open(href, '_blank', 'noopener'); else location.href = href;
   }
-  async function copyEmail() {
-    try { await navigator.clipboard.writeText(S.email); status.textContent = 'Email copied'; }
-    catch (e) { status.textContent = S.email; }
-    setTimeout(() => { status.textContent = ''; }, 1800);
-  }
 
   function score(item, q) {
     if (!q) return 1;
@@ -80,7 +75,7 @@
     items = ALL.map(i => ({ i, s: score(i, q) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).map(x => x.i);
     if (!q) items = ALL; // keep grouped order when idle
     active = 0;
-    if (!items.length) { list.innerHTML = `<div class="cp-empty">Nothing matches "${esc(q)}". Try a project name, a page or "email".</div>`; return; }
+    if (!items.length) { list.innerHTML = `<div class="cp-empty">Nothing matches "${esc(q)}". Try a project name, a page or "resume".</div>`; return; }
     let html = '', group = '';
     items.forEach((it, idx) => {
       if (it.group !== group) { group = it.group; html += `<div class="cp-group">${group}</div>`; }

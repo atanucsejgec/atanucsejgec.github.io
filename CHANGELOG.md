@@ -2,6 +2,25 @@
 
 All notable changes to the atanu.tech portfolio. Times are IST (UTC+5:30).
 
+## [4.0.0] — 2026-12-11
+
+Complete redesign.
+
+### Added
+- Light and dark theme on every page: follows the device, sun/moon button in the header, choice remembered.
+- Terminal mouse pointer: green arrow with a blinking cursor and a light trail of code characters, `</>` over links and buttons (computers only).
+- New home page: portrait hero on a background of code that types itself, with 3D skill logos. Each logo opens the repositories made with it (parallax, like the kit's Travel page), project objects, "Just released" shelf, pinned app story, skills keyboard.
+- New GitHub releases appear on the home page by themselves.
+- 14 more projects (30 in all). Every project has its own object picture.
+- Phone layout: bottom tab bar, swipe cards, bottom-sheet project panel.
+
+### Changed
+- Light design, self-hosted fonts, colour tiles.
+- The contact form opens Telegram. The email address was removed from the site.
+
+### Removed
+- Scroll-scrubbed background, old portrait frames, generated covers.
+
 ## [3.2.0] — 2026-10-20 20:10 IST
 
 Home page gets the v3.1 components too, and the first review pass is applied. Scrolling background and hero untouched.
